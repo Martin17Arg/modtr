@@ -40,7 +40,16 @@ def to_sql(node, parent_prec=0):
 		l = to_sql(node.left, curr_prec)
 		r = to_sql(node.right, curr_prec)
 
-		if node.op == '><': res = f"CONCAT({l}, {r})"
+		if node.op == '><':
+			def flatten_concat(n):
+				if isinstance(n, BinOp) and n.op == '><':
+					return flatten_concat(n.left) + flatten_concat(n.right)
+				return [to_sql(n)]
+
+			operands = flatten_concat(node)
+			casted_operands = [f"CAST({op} AS STRING)" for op in operands]
+			return f"CONCAT({', '.join(casted_operands)})"
+
 		elif node.op == '/=': res = f"{l} != {r}"
 		elif node.op == 'rem': res = f"MOD({l}, {r})"
 		else: res = f"{l} {node.op} {r}"
