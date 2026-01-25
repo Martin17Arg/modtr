@@ -1,0 +1,168 @@
+modularizar: tokenizer, parser, to_sql 
+cada tipo de expresion va a tener su clase asi que tambien se deberia modularizar
+
+grep \"node_type projects/modtr/nodos.json | sort | uniq | cut -d: -f 2 | sed 's/[ ",]//g'
+
+tipos de nodos (en CSBE): 
+aggregate
+append
+database
+derive
+distinct
+filler
+filter
+input_connector
+merge
+output_connector
+process_super
+reorder
+restructure
+select
+sort
+source_super
+table
+type
+
+con los campos Filter hay que recolectar todos los nombres posibles de los campos, y en ese caso, el parser debe reconocerlos como FIELD.
+
+crear filter:
+- despues de aggregate, append, database, distinct, input_connector, merge, process_super, source_super, table
+- antes y despues de derive
+
+In IBM SPSS Modeler, source_super and process_super (SuperNodes) are used to 
+encapsulate multiple nodes into a single, compact, and reusable component to 
+simplify stream design. The primary difference lies in where they are placed 
+in the stream and how they interact with data input/output. 
+- source_super: Acts as a data source, initiating data into the stream.
+- process_super: Acts as an intermediate step, performing data manipulation on existing data streams.  
+
+Estructura general:
+
+raw_nodos.txt: salida del script ejecutado en modeler con toda la info de los nodos de la ruta.
+nodos.json: raw_nodos formateado a json
+clean_nodos.json: limpieza de campos vacios y propiedades no usadas en la traduccion
+
+raw_nodos.txt --> process_raw_nodos.py --> nodos.json
+nodos.json --> limpiar_nodos.py --> clean_nodos.json
+
+NODOS:
+
+Source nodes:
+> database:
+- mode: Table | Query
+- tablename [Table]
+- query [Query]
+
+> excelimport | variablefile | fixedfile:
+/* No se puede traducir, solo comentar el nombre del archivo como referencia */
+- full_filename
+
+Record operations nodes
+> append:
+- match_by: Position | Name
+- include_fields_from: Main | All
+
+> aggregate:
+- [keys]
+- {aggregates} : { field: [agg_fn,...], field2... }
+- inc_record_count
+- count_field (si inc_record_count es True)
+- add_as: Suffix | Prefix
+
+> distinct:
+- mode: Include | Discard (considerar solo include)
+- grouping_fields --> PARTITION BY
+- sort_keys --> ORDER BY
+- inc_record_count
+- count_field
+- composite_value || composite_values: agregaciones y window functions
+NOTA: QUALIFY ROW_NUMBER() OVER (PARTITION BY [grouping_fields] ORDER BY [sort_keys DESC | ASC]) = 1
+
+First --> FIRST_VALUE
+Last --> LAST VALUE
+Total --> SUM
+Average --> AVG
+Min --> MIN
+Max --> MAX
+Earliest --> MIN
+Latest --> MAX
+FirstAlpha --> MIN
+LastAlpha --> MAX
+["Concatenate", "Comma"] --> STRING_ADD(field,",")
+
+> merge:
+- method: Order | Keys | Condition | Rankedcondition
+- condition (if method=Condition)
+- [key_fields]
+- common_keys: bool
+- join: Inner | FullOuter | PartialOuter | Anti
+- primary_dataset: integer
+- merge_condition [if method=Condition]
+
+> select:
+- mode: Include | Discard
+- condition: CLEM expression
+
+> sort:
+- keys: [[key,ascending|descending],...]
+- default_ascending: bool
+
+node = stream.create("sort", "My node")
+node.setPropertyValue("keys", [["Age", "Ascending"], ["Sex", "Descending"]])
+node.setPropertyValue("default_ascending", False)
+node.setPropertyValue("use_existing_keys", True)
+node.setPropertyValue("existing_keys", [["Age", "Ascending"]])
+
+Table 1. sortnode properties
+sortnode properties Data type Property description
+keys	list	Specifies the fields you want to sort against. If no direction is specified, the default is used.
+default_ascending	flag	Specifies the default sort order.
+use_existing_keys	flag	Specifies whether sorting is optimized by using the previous sort order for fields that are already sorted.
+existing_keys	 	Specifies the fields that are already sorted and the direction in which they are sorted. Uses the same format as the keys property.
+
+> derive:
+- new_name: field name
+- mode: single | multiple --> multiple selecciona varios campos y aplica la formula, usando @FIELD
+- [fields] (if mode = multiple)
+- name_extension (multiple)
+- add_as: suffix | preffix (multiple)
+- result_type: Formula | Flag | Set | State | Count | Conditional
+- formula_expr: (formula) --> CLEM
+- flag_expr, flag_true, flag_false
+- set_default
+(hasta ahora solo se usa formula)
+
+> filler:
+- [fields]	Fields from the dataset whose values will be examined and replaced.
+- replace_mode:	Always | Conditional | Blank | Null | BlankAndNull	
+- condition	CLEM	 
+- replace_with 
+
+> filter:
+- default_include: no usar --> usar lista de columnas de salida
+- include: k:v donde value puede ser falso (excluir)
+- new_name: k:v donde k=nombre original y v=nuevo nombre
+
+> type: ignorar nodo
+
+Estructura de la query:
+Operations previo al select principal --> pueden venir de queries de database --> identificar con palabras claves en la query
+
+CTE's por orden de precedencia (no optimizada: colocar cada nodo en una CTE)
+
+[cte_nodo1,cte_nodo2,...] --> WITH cte_nodo1 AS (sql_nodo1), cte_nodo2 AS (sql_nodo2) [nodos 1 a n-1]
+ultimo nodo: fuera de una CTE (o se puede hacer un SELECT * FROM nodo_n si nodo_n tiene su CTE)
+Una ruta por cada nodo terminal.
+Manejar recursion para supernodos
+
+V> database:
+V> excelimport | variablefile | fixedfile:
+V> append:
+V> aggregate:
+V> distinct:
+V> merge:
+V> select:
+> sort:
+> derive:
+> filler:
+> filter:

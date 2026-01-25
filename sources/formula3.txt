@@ -1,0 +1,248 @@
+'CASH_Recaudaciones' + \n'CASH_Transferencias Cr\xc3\xa9ditos' + \n'CASH_Valores al Cobro' \n\n\n
+'CASH_Recaudaciones' + \n'CASH_Transferencias Cr\xc3\xa9ditos' + \n'CASH_Valores al Cobro' \n\n\n
+1
+if Flag_Acuerdo2 = 0 and ( segmento = "Peque\xc3\xb1as Empresas" and saldo_acuerdo >=100000 or \nsegmento = "Negocios Y Profesionales" and saldo_acuerdo >=10000 or\nsegmento = "Agro" and saldo_acuerdo >=100000)\nthen 1 else Flag_Acuerdo2\n endif\n
+if TN_Sum >=30 then 1 else 0 endif
+Cuponesm2_Sum + Cuponesm1_Sum + Cuponesm3_Sum
+'2025-03'
+'CS-BE - Flag_TC' + 'CS-BE - Flag_Cartera_Activa' + 'CS-BE - Flag_Pagos' + 'CS-BE - Flag_Cobranzas' + 'CS-BE - Flag_Acred_PS' + 'Flag_TN' + 'Flag_Campo_Simple' + 'Flaq_CPD'
+datetime_year(fecha_de_ingreso)\r\n><"-"><\r\nif datetime_month(fecha_de_ingreso) <10 then "0" >< datetime_month(fecha_de_ingreso)\r\nelse "" >< datetime_month(fecha_de_ingreso)\r\nendif
+'CASH_Acreditaci\xc3\xb3n de Cupones' 
+'CASH_Recaudaciones' + \n'CASH_Transferencias Cr\xc3\xa9ditos' + \n'CASH_Valores al Cobro' \n\n\n
+CASH_PAGOSm2_Sum + CASH_PAGOSm1_Sum + CASH_PAGOSm3_Sum
+if (Monto_CPD_Mes1_Sum + Monto_CPD_Mes2_Sum + Monto_CPD_Mes3_Sum) >0 then 1 else 0 endif
+'2025-08'
+'CASH_Recaudaciones' + \n'CASH_Transferencias Cr\xc3\xa9ditos' + \n'CASH_Valores al Cobro' \n\n\n
+'CASH_Acreditaci\xc3\xb3n de Cupones' 
+if  renovacion_automatica = 'S' \nthen 1 else 0\nendif
+if segmento = "Negocios Y Profesionales" and ('CASH_COBRANZASp1' + 'CASH_COBRANZASp2' + 'CASH_COBRANZASp3') >= 350000\nor segmento = "Peque\xc3\xb1as Empresas"  and  ('CASH_COBRANZASp1' + 'CASH_COBRANZASp2' + 'CASH_COBRANZASp3') >= 1000000\nor subsegmento = "Agro" and ('CASH_COBRANZASp1' + 'CASH_COBRANZASp2' + 'CASH_COBRANZASp3') >= 1000000\nor subsegmento = "Agro Act Comercial" and ('CASH_COBRANZASp1' + 'CASH_COBRANZASp2' + 'CASH_COBRANZASp3') >= 1000000\nor subsegmento = "Agro Nyp" and('CASH_COBRANZASp1' + 'CASH_COBRANZASp2' + 'CASH_COBRANZASp3') >= 350000\nor subsegmento = "Cuentas Especiales" and ('CASH_COBRANZASp1' + 'CASH_COBRANZASp2' + 'CASH_COBRANZASp3') >= 1000000\nor subsegmento = "Microemprendimientos Agro" and ('CASH_COBRANZASp1' + 'CASH_COBRANZASp2' + 'CASH_COBRANZASp3') >= 350000\nor subsegmento = "Agro Red Plus" and ('CASH_COBRANZASp1' + 'CASH_COBRANZASp2' + 'CASH_COBRANZASp3') >= 1000000\nthen 1 \nelse 0 \nendif
+'2025-08'
+Cuponesm2_Sum + Cuponesm1_Sum + Cuponesm3_Sum
+1
+if segmento = "Negocios Y Profesionales" and ('Cuponesp1' + 'Cuponesp2' + 'Cuponesp3') >= 150000 \nor segmento = "Peque\xc3\xb1as Empresas" and ('Cuponesp1' + 'Cuponesp2' + 'Cuponesp3') >= 450000 \nor subsegmento = "Agro" and ('Cuponesp1' + 'Cuponesp2' + 'Cuponesp3') >= 450000\nor subsegmento = "Agro Act Comercial" and ('Cuponesp1' + 'Cuponesp2' + 'Cuponesp3') >= 450000\nor subsegmento = "Agro Nyp" and ('Cuponesp1' + 'Cuponesp2' + 'Cuponesp3') >= 150000\nor subsegmento = "Cuentas Especiales" and ('Cuponesp1' + 'Cuponesp2' + 'Cuponesp3') >= 450000\nor subsegmento = "Microemprendimientos Agro" and ('Cuponesp1' + 'Cuponesp2' + 'Cuponesp3') >= 150000\nor subsegmento = "Agro Red Plus" and ('Cuponesp1' + 'Cuponesp2' + 'Cuponesp3') >= 450000\nthen 1 \nelse 0 \nendif
+if segmento = "Negocios Y Profesionales" and ('Cuponesm1_Sum') >= 150000  \nor segmento = "Peque\xc3\xb1as Empresas" and ('Cuponesm1_Sum' ) >= 450000 \nor subsegmento = "Agro" and ('Cuponesm1_Sum') >= 300000\nor subsegmento = "Agro Act Comercial" and ('Cuponesm1_Sum' ) >= 450000\nor subsegmento = "Agro Nyp" and ('Cuponesm1_Sum' ) >= 150000\nor subsegmento = "Cuentas Especiales" and ('Cuponesm1_Sum' ) >= 450000\nor subsegmento = "Microemprendimientos Agro" and ('Cuponesm1_Sum') >= 150000\nor subsegmento = "Agro Red Plus" and ('Cuponesm1_Sum') >= 450000\nthen 1 \nelse 0 \nendif
+if Cotizacion_CS_Sum >= 1000 then 1 else 0 endif
+'CASH_B2B D\xc3\xa9bitos' +\n'CASH_Pago a Proveedores - Plataforma Interbanking' +\n'CASH_Pago a Proveedores - Plataforma Macro' + \n'CASH_PAGOS AFIP' +\n'CASH_Transferencias D\xc3\xa9bitos'\n\n\n
+'2025-06'
+if segmento = "Negocios Y Profesionales" and ('CASH_PAGOSm1_Sum') >= 350000 \nor segmento = "Peque\xc3\xb1as Empresas" and ('CASH_PAGOSm1_Sum') >= 1000000\nor subsegmento = "Agro" and ('CASH_PAGOSm1_Sum') >= 1000000\nor subsegmento = "Agro Act Comercial" and ('CASH_PAGOSm1_Sum') >= 1000000\nor subsegmento = "Agro Nyp" and ('CASH_PAGOSm1_Sum') >= 350000\nor subsegmento = "Cuentas Especiales" and ('CASH_PAGOSm1_Sum') >= 1000000\nor subsegmento = "Microemprendimientos Agro" and ('CASH_PAGOSm1_Sum') >= 350000\nor subsegmento = "Agro Red Plus" and ('CASH_PAGOSm1_Sum') >= 1000000\n\nthen 1 \nelse 0 \nendif
+if segmento = "Negocios Y Profesionales" and ('Pagos_Mes3') >= 350000 \nor segmento = "Peque\xc3\xb1as Empresas" and ('Pagos_Mes3') >= 1000000\nor subsegmento = "Agro" and ('Pagos_Mes3') >= 1000000\nor subsegmento = "Agro Act Comercial" and ('Pagos_Mes3') >= 1000000\nor subsegmento = "Agro Nyp" and ('Pagos_Mes3') >= 350000\nor subsegmento = "Cuentas Especiales" and ('Pagos_Mes3') >= 1000000\nor subsegmento = "Microemprendimientos Agro" and ('Pagos_Mes3') >= 450000\nor subsegmento = "Agro Red Plus" and ('Pagos_Mes3') >= 1000000\n\nthen 1 \nelse 0 \nendif
+if segmento = "Negocios Y Profesionales" and ('Cupones_Mes3') >= 150000  \nor segmento = "Peque\xc3\xb1as Empresas" and ('Cupones_Mes3') >= 450000 \nor subsegmento = "Agro" and ('Cupones_Mes3') >= 450000\nor subsegmento = "Agro Act Comercial" and ('Cupones_Mes3') >= 450000\nor subsegmento = "Agro Nyp" and ('Cupones_Mes3') >= 150000\nor subsegmento = "Cuentas Especiales" and ('Cupones_Mes3') >= 450000\nor subsegmento = "Microemprendimientos Agro" and ('Cupones_Mes3') >= 150000\nor subsegmento = "Agro Red Plus" and ('Cupones_Mes3') >= 450000\nthen 1 \nelse 0 \nendif
+'CASH_Acreditaci\xc3\xb3n de Cupones' 
+'2025-09'
+1
+'2025-09'
+'2025-06'
+'CASH_B2B D\xc3\xa9bitos' +\n'CASH_Pago a Proveedores - Plataforma Interbanking' +\n'CASH_Pago a Proveedores - Plataforma Macro' + \n'CASH_PAGOS AFIP' +\n'CASH_Transferencias D\xc3\xa9bitos'\n\n\n
+1
+'CASH_Recaudaciones' + \n'CASH_Transferencias Cr\xc3\xa9ditos' + \n'CASH_Valores al Cobro' \n\n\n
+if segmento = "Negocios Y Profesionales" and ('CASH_PAGOSp1' + 'CASH_PAGOSp2' + 'CASH_PAGOSp3') >= 350000 \nor segmento = "Peque\xc3\xb1as Empresas" and ('CASH_PAGOSp1' + 'CASH_PAGOSp2' + 'CASH_PAGOSp3') >= 1000000\nor subsegmento = "Agro" and ('CASH_PAGOSp1' + 'CASH_PAGOSp2' + 'CASH_PAGOSp3') >= 1000000\nor subsegmento = "Agro Act Comercial" and ('CASH_PAGOSp1' + 'CASH_PAGOSp2' + 'CASH_PAGOSp3') >= 1000000\nor subsegmento = "Agro Nyp" and ('CASH_PAGOSp1' + 'CASH_PAGOSp2' + 'CASH_PAGOSp3') >= 350000\nor subsegmento = "Cuentas Especiales" and ('CASH_PAGOSp1' + 'CASH_PAGOSp2' + 'CASH_PAGOSp3') >= 1000000\nor subsegmento = "Microemprendimientos Agro" and ('CASH_PAGOSp1' + 'CASH_PAGOSp2' + 'CASH_PAGOSp3') >= 350000\nor subsegmento = "Agro Red Plus" and ('CASH_PAGOSp1' + 'CASH_PAGOSp2' + 'CASH_PAGOSp3') >= 1000000\n\nthen 1 \nelse 0 \nendif
+if segmento = "Negocios Y Profesionales" and ('Cupones_Mes3') >= 150000  \nor segmento = "Peque\xc3\xb1as Empresas" and ('Cupones_Mes3') >= 450000 \nor subsegmento = "Agro" and ('Cupones_Mes3') >= 450000\nor subsegmento = "Agro Act Comercial" and ('Cupones_Mes3') >= 450000\nor subsegmento = "Agro Nyp" and ('Cupones_Mes3') >= 150000\nor subsegmento = "Cuentas Especiales" and ('Cupones_Mes3') >= 450000\nor subsegmento = "Microemprendimientos Agro" and ('Cupones_Mes3') >= 150000\nor subsegmento = "Agro Red Plus" and ('Cupones_Mes3') >= 450000\nthen 1 \nelse 0 \nendif
+Cuponesm2 + Cuponesm1
+'CASH_Recaudaciones' + \n'CASH_Transferencias Cr\xc3\xa9ditos' + \n'CASH_Valores al Cobro' \n\n\n
+if segmento = "Negocios Y Profesionales" and ('Cupones_Mes2') >= 150000  \nor segmento = "Peque\xc3\xb1as Empresas" and ('Cupones_Mes2') >= 450000 \nor subsegmento = "Agro" and ('Cupones_Mes2') >= 450000\nor subsegmento = "Agro Act Comercial" and ('Cupones_Mes2' ) >= 450000\nor subsegmento = "Agro Nyp" and ('Cupones_Mes2') >= 150000\nor subsegmento = "Cuentas Especiales" and ('Cupones_Mes2') >= 450000\nor subsegmento = "Microemprendimientos Agro" and ('Cupones_Mes2') >= 150000\nor subsegmento = "Agro Red Plus" and ('Cupones_Mes2') >= 450000\nthen 1 \nelse 0 \nendif
+'CASH_Acreditaci\xc3\xb3n de Cupones' 
+'CS-BE - Flag_FCI' + \n'CS-BE - Flag_Pagos' +\n'CS-BE - Flag_Cobranzas' + \n'CS-BE - Flag_Acred_PS' +\n'CS-BE - Flag_TC' +\n'Flag_Rapifast'
+if Cotizacion_CS_Sum >= 1000 then 1 else 0 endif
+if segmento = "Negocios Y Profesionales" and ('Cupones_Mes2') >= 150000  \nor segmento = "Peque\xc3\xb1as Empresas" and ('Cupones_Mes2') >= 450000 \nor subsegmento = "Agro" and ('Cupones_Mes2') >= 450000\nor subsegmento = "Agro Act Comercial" and ('Cupones_Mes2' ) >= 450000\nor subsegmento = "Agro Nyp" and ('Cupones_Mes2') >= 150000\nor subsegmento = "Cuentas Especiales" and ('Cupones_Mes2') >= 450000\nor subsegmento = "Microemprendimientos Agro" and ('Cupones_Mes2') >= 150000\nor subsegmento = "Agro Red Plus" and ('Cupones_Mes2') >= 450000\nthen 1 \nelse 0 \nendif
+'2025-07'
+if  renovacion_automatica = 'S' \nthen 1 else 0\nendif
+if segmento = "Negocios Y Profesionales" and ('CASH_COBRANZASp1' + 'CASH_COBRANZASp2' + 'CASH_COBRANZASp3') >= 350000\nor segmento = "Peque\xc3\xb1as Empresas"  and  ('CASH_COBRANZASp1' + 'CASH_COBRANZASp2' + 'CASH_COBRANZASp3') >= 1000000\nor subsegmento = "Agro" and ('CASH_COBRANZASp1' + 'CASH_COBRANZASp2' + 'CASH_COBRANZASp3') >= 1000000\nor subsegmento = "Agro Act Comercial" and ('CASH_COBRANZASp1' + 'CASH_COBRANZASp2' + 'CASH_COBRANZASp3') >= 1000000\nor subsegmento = "Agro Nyp" and('CASH_COBRANZASp1' + 'CASH_COBRANZASp2' + 'CASH_COBRANZASp3') >= 350000\nor subsegmento = "Cuentas Especiales" and ('CASH_COBRANZASp1' + 'CASH_COBRANZASp2' + 'CASH_COBRANZASp3') >= 1000000\nor subsegmento = "Microemprendimientos Agro" and ('CASH_COBRANZASp1' + 'CASH_COBRANZASp2' + 'CASH_COBRANZASp3') >= 350000\nor subsegmento = "Agro Red Plus" and ('CASH_COBRANZASp1' + 'CASH_COBRANZASp2' + 'CASH_COBRANZASp3') >= 1000000\nthen 1 \nelse 0 \nendif
+CASH_PAGOSm2 + CASH_PAGOSm1
+'CASH_B2B D\xc3\xa9bitos' +\n'CASH_Pago a Proveedores - Plataforma Interbanking' +\n'CASH_Pago a Proveedores - Plataforma Macro' + \n'CASH_PAGOS AFIP' +\n'CASH_Transferencias D\xc3\xa9bitos'\n\n\n
+'CASH_Recaudaciones' + \n'CASH_Transferencias Cr\xc3\xa9ditos' + \n'CASH_Valores al Cobro' \n\n\n
+if Cant_Ctas_TC_Sum > 0 \nthen 1 \nelse 0 \nendif
+if  renovacion_automatica = 'S' \nthen 1 else 0\nendif
+Cuponesm2 + Cuponesm1
+'CASH_Acreditaci\xc3\xb3n de Cupones' 
+'2025-09'
+'CASH_B2B D\xc3\xa9bitos' +\n'CASH_Pago a Proveedores - Plataforma Interbanking' +\n'CASH_Pago a Proveedores - Plataforma Macro' + \n'CASH_PAGOS AFIP' +\n'CASH_Transferencias D\xc3\xa9bitos'\n\n\n
+'2025-09'
+if segmento = "Negocios Y Profesionales" and ('Cupones_Mes2') >= 150000  \nor segmento = "Peque\xc3\xb1as Empresas" and ('Cupones_Mes2') >= 450000 \nor subsegmento = "Agro" and ('Cupones_Mes2') >= 450000\nor subsegmento = "Agro Act Comercial" and ('Cupones_Mes2' ) >= 450000\nor subsegmento = "Agro Nyp" and ('Cupones_Mes2') >= 150000\nor subsegmento = "Cuentas Especiales" and ('Cupones_Mes2') >= 450000\nor subsegmento = "Microemprendimientos Agro" and ('Cupones_Mes2') >= 150000\nor subsegmento = "Agro Red Plus" and ('Cupones_Mes2') >= 450000\nthen 1 \nelse 0 \nendif
+'CASH_B2B D\xc3\xa9bitos' +\n'CASH_Pago a Proveedores - Plataforma Interbanking' +\n'CASH_Pago a Proveedores - Plataforma Macro' + \n'CASH_PAGOS AFIP' +\n'CASH_Transferencias D\xc3\xa9bitos'\n\n\n
+Cuponesm2 + Cuponesm1
+Cuponesm2 + Cuponesm1
+if segmento = "Negocios Y Profesionales" and ('Cobranzas_Mes2') >= 350000\nor segmento = "Peque\xc3\xb1as Empresas"  and  ('Cobranzas_Mes2') >= 1000000\nor subsegmento = "Agro" and ('Cobranzas_Mes2') >= 1000000\nor subsegmento = "Agro Act Comercial" and ('Cobranzas_Mes2') >= 1000000\nor subsegmento = "Agro Nyp" and('Cobranzas_Mes2') >= 350000\nor subsegmento = "Cuentas Especiales" and ('Cobranzas_Mes2') >= 1000000\nor subsegmento = "Microemprendimientos Agro" and ('Cobranzas_Mes2') >= 350000\nor subsegmento = "Agro Red Plus" and ('Cobranzas_Mes2') >= 1000000\nthen 1 \nelse 0 \nendif
+'CASH_Recaudaciones' + \n'CASH_Transferencias Cr\xc3\xa9ditos' + \n'CASH_Valores al Cobro' \n\n\n
+'CASH_Recaudaciones' + \n'CASH_Transferencias Cr\xc3\xa9ditos' + \n'CASH_Valores al Cobro' \n\n\n
+'CASH_Recaudaciones' + \n'CASH_Transferencias Cr\xc3\xa9ditos' + \n'CASH_Valores al Cobro' \n\n\n
+'CASH_B2B D\xc3\xa9bitos' +\n'CASH_Pago a Proveedores - Plataforma Interbanking' +\n'CASH_Pago a Proveedores - Plataforma Macro' + \n'CASH_PAGOS AFIP' +\n'CASH_Transferencias D\xc3\xa9bitos'\n\n\n
+if (Monto_CPD_Mes1_Sum + Monto_CPD_Mes2_Sum + Monto_CPD_Mes3_Sum) >0 then 1 else 0 endif
+'2025-06'
+'2025-03'
+if Flag_Acuerdo2 = 0 and ( segmento = "Peque\xc3\xb1as Empresas" and saldo_acuerdo >=100000 or \nsegmento = "Negocios Y Profesionales" and saldo_acuerdo >=10000 or\nsegmento = "Agro" and saldo_acuerdo >=100000)\nthen 1 else Flag_Acuerdo2\n endif\n
+'2025-06'
+'CASH_B2B D\xc3\xa9bitos' +\n'CASH_Pago a Proveedores - Plataforma Interbanking' +\n'CASH_Pago a Proveedores - Plataforma Macro' + \n'CASH_PAGOS AFIP' +\n'CASH_Transferencias D\xc3\xa9bitos'\n\n\n
+'2025-06'
+'CASH_Acreditaci\xc3\xb3n de Cupones' 
+'2025-08'
+'2025-05'
+'2025-04'
+'2025-07'
+if segmento = "Negocios Y Profesionales" and ('CASH_COBRANZASm1_Sum') >= 350000\nor segmento = "Peque\xc3\xb1as Empresas"  and  ('CASH_COBRANZASm1_Sum') >= 1000000\nor subsegmento = "Agro" and ('CASH_COBRANZASm1_Sum') >= 1000000\nor subsegmento = "Agro Act Comercial" and ('CASH_COBRANZASm1_Sum') >= 1000000\nor subsegmento = "Agro Nyp" and('CASH_COBRANZASm1_Sum') >= 350000\nor subsegmento = "Cuentas Especiales" and ('CASH_COBRANZASm1_Sum') >= 1000000\nor subsegmento = "Microemprendimientos Agro" and ('CASH_COBRANZASm1_Sum') >= 350000\nor subsegmento = "Agro Red Plus" and ('CASH_COBRANZASm1_Sum') >= 1000000\nthen 1 \nelse 0 \nendif
+if Monto_CPD_Mes1_Sum >0 then 1 else 0 endif
+if segmento = "Negocios Y Profesionales" and ('Cobranzas_Mes2') >= 350000\nor segmento = "Peque\xc3\xb1as Empresas"  and  ('Cobranzas_Mes2') >= 1000000\nor subsegmento = "Agro" and ('Cobranzas_Mes2') >= 1000000\nor subsegmento = "Agro Act Comercial" and ('Cobranzas_Mes2') >= 1000000\nor subsegmento = "Agro Nyp" and('Cobranzas_Mes2') >= 350000\nor subsegmento = "Cuentas Especiales" and ('Cobranzas_Mes2') >= 1000000\nor subsegmento = "Microemprendimientos Agro" and ('Cobranzas_Mes2') >= 350000\nor subsegmento = "Agro Red Plus" and ('Cobranzas_Mes2') >= 1000000\nthen 1 \nelse 0 \nendif
+if segmento = "Negocios Y Profesionales" and Stock_Sum >= 1 \nor segmento = "Peque\xc3\xb1as Empresas" and Stock_Sum >= 2 \nor subsegmento = "Agro" and Stock_Sum >= 2 \nor subsegmento = "Agro Act Comercial" and Stock_Sum >= 2 \nor subsegmento = "Agro Nyp" and Stock_Sum >= 1\nor subsegmento = "Cuentas Especiales" and Stock_Sum >= 2\nor subsegmento = "Microemprendimientos Agro" and Stock_Sum >= 1\nor subsegmento = "Agro Red Plus" and Stock_Sum >= 2\nthen 1 \nelse 0 \nendif\n
+if segmento = "Negocios Y Profesionales" and ('Pagos_Mes2') >= 350000 \nor segmento = "Peque\xc3\xb1as Empresas" and ('Pagos_Mes2') >= 1000000\nor subsegmento = "Agro" and ('Pagos_Mes2') >= 1000000\nor subsegmento = "Agro Act Comercial" and ('Pagos_Mes2') >= 1000000\nor subsegmento = "Agro Nyp" and ('Pagos_Mes2') >= 350000\nor subsegmento = "Cuentas Especiales" and ('Pagos_Mes2') >= 1000000\nor subsegmento = "Microemprendimientos Agro" and ('Pagos_Mes2') >= 350000\nor subsegmento = "Agro Red Plus" and ('Pagos_Mes2') >= 1000000\n\n\nthen 1 \nelse 0 \nendif
+'2025-07'
+if segmento = "Negocios Y Profesionales" and Stock_Sum >= 1 \nor segmento = "Peque\xc3\xb1as Empresas" and Stock_Sum >= 2 \nor subsegmento = "Agro" and Stock_Sum >= 2 \nor subsegmento = "Agro Act Comercial" and Stock_Sum >= 2 \nor subsegmento = "Agro Nyp" and Stock_Sum >= 1\nor subsegmento = "Cuentas Especiales" and Stock_Sum >= 2\nor subsegmento = "Microemprendimientos Agro" and Stock_Sum >= 1\nor subsegmento = "Agro Red Plus" and Stock_Sum >= 2\nthen 1 \nelse 0 \nendif\n
+if segmento = "Negocios Y Profesionales" and ('CASH_PAGOSp1' + 'CASH_PAGOSp2' + 'CASH_PAGOSp3') >= 350000 \nor segmento = "Peque\xc3\xb1as Empresas" and ('CASH_PAGOSp1' + 'CASH_PAGOSp2' + 'CASH_PAGOSp3') >= 1000000\nor subsegmento = "Agro" and ('CASH_PAGOSp1' + 'CASH_PAGOSp2' + 'CASH_PAGOSp3') >= 1000000\nor subsegmento = "Agro Act Comercial" and ('CASH_PAGOSp1' + 'CASH_PAGOSp2' + 'CASH_PAGOSp3') >= 1000000\nor subsegmento = "Agro Nyp" and ('CASH_PAGOSp1' + 'CASH_PAGOSp2' + 'CASH_PAGOSp3') >= 350000\nor subsegmento = "Cuentas Especiales" and ('CASH_PAGOSp1' + 'CASH_PAGOSp2' + 'CASH_PAGOSp3') >= 1000000\nor subsegmento = "Microemprendimientos Agro" and ('CASH_PAGOSp1' + 'CASH_PAGOSp2' + 'CASH_PAGOSp3') >= 350000\nor subsegmento = "Agro Red Plus" and ('CASH_PAGOSp1' + 'CASH_PAGOSp2' + 'CASH_PAGOSp3') >= 1000000\n\nthen 1 \nelse 0 \nendif
+'2025-08'
+if Monto_Sum >= 50000 then 1 else 0 endif
+'2025-04'
+1
+1
+if segmento = "Negocios Y Profesionales" and ('CASH_PAGOSm1_Sum') >= 350000 \nor segmento = "Peque\xc3\xb1as Empresas" and ('CASH_PAGOSm1_Sum') >= 1000000\nor subsegmento = "Agro" and ('CASH_PAGOSm1_Sum') >= 1000000\nor subsegmento = "Agro Act Comercial" and ('CASH_PAGOSm1_Sum') >= 1000000\nor subsegmento = "Agro Nyp" and ('CASH_PAGOSm1_Sum') >= 350000\nor subsegmento = "Cuentas Especiales" and ('CASH_PAGOSm1_Sum') >= 1000000\nor subsegmento = "Microemprendimientos Agro" and ('CASH_PAGOSm1_Sum') >= 350000\nor subsegmento = "Agro Red Plus" and ('CASH_PAGOSm1_Sum') >= 1000000\n\nthen 1 \nelse 0 \nendif
+'CASH_B2B D\xc3\xa9bitos' +\n'CASH_Pago a Proveedores - Plataforma Interbanking' +\n'CASH_Pago a Proveedores - Plataforma Macro' + \n'CASH_PAGOS AFIP' +\n'CASH_Transferencias D\xc3\xa9bitos'\n\n\n
+datetime_year(fecha_de_ingreso)\r\n><"-"><\r\nif datetime_month(fecha_de_ingreso) <10 then "0" >< datetime_month(fecha_de_ingreso)\r\nelse "" >< datetime_month(fecha_de_ingreso)\r\nendif
+'2025-06'
+datetime_year(fecha_de_ingreso)\r\n><"-"><\r\nif datetime_month(fecha_de_ingreso) <10 then "0" >< datetime_month(fecha_de_ingreso)\r\nelse "" >< datetime_month(fecha_de_ingreso)\r\nendif
+CASH_PAGOSm2_Sum + CASH_PAGOSm1_Sum + CASH_PAGOSm3_Sum
+if segmento = "Negocios Y Profesionales" and ('CASH_COBRANZASm1_Sum') >= 350000\nor segmento = "Peque\xc3\xb1as Empresas"  and  ('CASH_COBRANZASm1_Sum') >= 1000000\nor subsegmento = "Agro" and ('CASH_COBRANZASm1_Sum') >= 1000000\nor subsegmento = "Agro Act Comercial" and ('CASH_COBRANZASm1_Sum') >= 1000000\nor subsegmento = "Agro Nyp" and('CASH_COBRANZASm1_Sum') >= 350000\nor subsegmento = "Cuentas Especiales" and ('CASH_COBRANZASm1_Sum') >= 1000000\nor subsegmento = "Microemprendimientos Agro" and ('CASH_COBRANZASm1_Sum') >= 350000\nor subsegmento = "Agro Red Plus" and ('CASH_COBRANZASm1_Sum') >= 1000000\nthen 1 \nelse 0 \nendif
+'2025-06'
+'CASH_B2B D\xc3\xa9bitos' +\n'CASH_Pago a Proveedores - Plataforma Interbanking' +\n'CASH_Pago a Proveedores - Plataforma Macro' + \n'CASH_PAGOS AFIP' +\n'CASH_Transferencias D\xc3\xa9bitos'\n\n\n
+if segmento = "Consorcios" and ('CASH_COBRANZASm1_Sum') >= 500000\n\nthen 1 \nelse 0 \nendif
+if Flag_Acuerdo_ab >=1 then 1 else 0\nendif 
+CASH_COBRANZASm1_Sum + CASH_COBRANZASm2_Sum + CASH_COBRANZASm3_Sum
+if segmento = "Negocios Y Profesionales" and ('Cuponesp1' + 'Cuponesp2' + 'Cuponesp3') >= 150000 \nor segmento = "Peque\xc3\xb1as Empresas" and ('Cuponesp1' + 'Cuponesp2' + 'Cuponesp3') >= 450000 \nor subsegmento = "Agro" and ('Cuponesp1' + 'Cuponesp2' + 'Cuponesp3') >= 450000\nor subsegmento = "Agro Act Comercial" and ('Cuponesp1' + 'Cuponesp2' + 'Cuponesp3') >= 450000\nor subsegmento = "Agro Nyp" and ('Cuponesp1' + 'Cuponesp2' + 'Cuponesp3') >= 150000\nor subsegmento = "Cuentas Especiales" and ('Cuponesp1' + 'Cuponesp2' + 'Cuponesp3') >= 450000\nor subsegmento = "Microemprendimientos Agro" and ('Cuponesp1' + 'Cuponesp2' + 'Cuponesp3') >= 150000\nor subsegmento = "Agro Red Plus" and ('Cuponesp1' + 'Cuponesp2' + 'Cuponesp3') >= 450000\nthen 1 \nelse 0 \nendif
+'2025-08'
+datetime_year(fecha_de_ingreso)\r\n><"-"><\r\nif datetime_month(fecha_de_ingreso) <10 then "0" >< datetime_month(fecha_de_ingreso)\r\nelse "" >< datetime_month(fecha_de_ingreso)\r\nendif
+if segmento = "Negocios Y Profesionales" and ('CASH_COBRANZASp1' + 'CASH_COBRANZASp2' + 'CASH_COBRANZASp3') >= 350000\nor segmento = "Peque\xc3\xb1as Empresas"  and  ('CASH_COBRANZASp1' + 'CASH_COBRANZASp2' + 'CASH_COBRANZASp3') >= 1000000\nor subsegmento = "Agro" and ('CASH_COBRANZASp1' + 'CASH_COBRANZASp2' + 'CASH_COBRANZASp3') >= 1000000\nor subsegmento = "Agro Act Comercial" and ('CASH_COBRANZASp1' + 'CASH_COBRANZASp2' + 'CASH_COBRANZASp3') >= 1000000\nor subsegmento = "Agro Nyp" and('CASH_COBRANZASp1' + 'CASH_COBRANZASp2' + 'CASH_COBRANZASp3') >= 350000\nor subsegmento = "Cuentas Especiales" and ('CASH_COBRANZASp1' + 'CASH_COBRANZASp2' + 'CASH_COBRANZASp3') >= 1000000\nor subsegmento = "Microemprendimientos Agro" and ('CASH_COBRANZASp1' + 'CASH_COBRANZASp2' + 'CASH_COBRANZASp3') >= 350000\nor subsegmento = "Agro Red Plus" and ('CASH_COBRANZASp1' + 'CASH_COBRANZASp2' + 'CASH_COBRANZASp3') >= 1000000\nthen 1 \nelse 0 \nendif
+CASH_PAGOSm2 + CASH_PAGOSm1
+if Flag_Acuerdo_ab >=1 then 1 else 0\nendif 
+CASH_COBRANZASm1 + CASH_COBRANZASm2
+datetime_year(fecha_de_ingreso)\r\n><"-"><\r\nif datetime_month(fecha_de_ingreso) <10 then "0" >< datetime_month(fecha_de_ingreso)\r\nelse "" >< datetime_month(fecha_de_ingreso)\r\nendif
+if Flag_Acuerdo2 = 0 and ( segmento = "Peque\xc3\xb1as Empresas" and saldo_acuerdo >=100000 or \nsegmento = "Negocios Y Profesionales" and saldo_acuerdo >=10000 or\nsegmento = "Agro" and saldo_acuerdo >=100000)\nthen 1 else Flag_Acuerdo2\n endif\n
+if segmento = "Consorcios" and Stock_Sum >= 1 \n\nthen 1 \nelse 0 \nendif\n
+if segmento = "Consorcios" and ('Cobranzas_Mes2') >= 500000\nthen 1 \nelse 0 \nendif
+datetime_year(fecha_de_ingreso)\r\n><"-"><\r\nif datetime_month(fecha_de_ingreso) <10 then "0" >< datetime_month(fecha_de_ingreso)\r\nelse "" >< datetime_month(fecha_de_ingreso)\r\nendif
+if Monto_CPD_Mes0_Sum >0 then 1 else 0 endif
+'TC_Amex'\n+'TC_MC'\n+'TC_MC - Makro'\n+'TC_Visa'\n+'TC_Otras'
+datetime_year(fecha_de_ingreso)\r\n><"-"><\r\nif datetime_month(fecha_de_ingreso) <10 then "0" >< datetime_month(fecha_de_ingreso)\r\nelse "" >< datetime_month(fecha_de_ingreso)\r\nendif
+datetime_year(fecha_de_ingreso)\r\n><"-"><\r\nif datetime_month(fecha_de_ingreso) <10 then "0" >< datetime_month(fecha_de_ingreso)\r\nelse "" >< datetime_month(fecha_de_ingreso)\r\nendif
+'2025-06'
+'CASH_Acreditaci\xc3\xb3n de Cupones' 
+if segmento = "Negocios Y Profesionales" and ('Pagos_Mes2') >= 350000 \nor segmento = "Peque\xc3\xb1as Empresas" and ('Pagos_Mes2') >= 1000000\nor subsegmento = "Agro" and ('Pagos_Mes2') >= 1000000\nor subsegmento = "Agro Act Comercial" and ('Pagos_Mes2') >= 1000000\nor subsegmento = "Agro Nyp" and ('Pagos_Mes2') >= 350000\nor subsegmento = "Cuentas Especiales" and ('Pagos_Mes2') >= 1000000\nor subsegmento = "Microemprendimientos Agro" and ('Pagos_Mes2') >= 350000\nor subsegmento = "Agro Red Plus" and ('Pagos_Mes2') >= 1000000\n\n\nthen 1 \nelse 0 \nendif
+if Flag_Acuerdo_ab >=1 then 1 else 0\nendif 
+if  renovacion_automatica = 'S' \nthen 1 else 0\nendif
+if segmento = "Negocios Y Profesionales" and ('Cuponesm1_Sum') >= 150000  \nor segmento = "Peque\xc3\xb1as Empresas" and ('Cuponesm1_Sum' ) >= 450000 \nor subsegmento = "Agro" and ('Cuponesm1_Sum') >= 300000\nor subsegmento = "Agro Act Comercial" and ('Cuponesm1_Sum' ) >= 450000\nor subsegmento = "Agro Nyp" and ('Cuponesm1_Sum' ) >= 150000\nor subsegmento = "Cuentas Especiales" and ('Cuponesm1_Sum' ) >= 450000\nor subsegmento = "Microemprendimientos Agro" and ('Cuponesm1_Sum') >= 150000\nor subsegmento = "Agro Red Plus" and ('Cuponesm1_Sum') >= 450000\nthen 1 \nelse 0 \nendif
+if  renovacion_automatica = 'S' \nthen 1 else 0\nendif
+'CASH_B2B D\xc3\xa9bitos' +\n'CASH_Pago a Proveedores - Plataforma Interbanking' +\n'CASH_Pago a Proveedores - Plataforma Macro' + \n'CASH_PAGOS AFIP' +\n'CASH_Transferencias D\xc3\xa9bitos'\n\n\n
+if segmento = "Consorcios" and ('Pagos_Mes3') >= 500000\n\nthen 1 \nelse 0 \nendif
+'CASH_Acreditaci\xc3\xb3n de Cupones' 
+if segmento = "Negocios Y Profesionales" and ('CASH_PAGOSm1_Sum') >= 350000 \nor segmento = "Peque\xc3\xb1as Empresas" and ('CASH_PAGOSm1_Sum') >= 1000000\nor subsegmento = "Agro" and ('CASH_PAGOSm1_Sum') >= 1000000\nor subsegmento = "Agro Act Comercial" and ('CASH_PAGOSm1_Sum') >= 1000000\nor subsegmento = "Agro Nyp" and ('CASH_PAGOSm1_Sum') >= 350000\nor subsegmento = "Cuentas Especiales" and ('CASH_PAGOSm1_Sum') >= 1000000\nor subsegmento = "Microemprendimientos Agro" and ('CASH_PAGOSm1_Sum') >= 350000\nor subsegmento = "Agro Red Plus" and ('CASH_PAGOSm1_Sum') >= 1000000\n\nthen 1 \nelse 0 \nendif
+'CASH_B2B D\xc3\xa9bitos' +\n'CASH_Pago a Proveedores - Plataforma Interbanking' +\n'CASH_Pago a Proveedores - Plataforma Macro' + \n'CASH_PAGOS AFIP' +\n'CASH_Transferencias D\xc3\xa9bitos'\n\n\n
+CASH_COBRANZASm1_Sum + CASH_COBRANZASm2_Sum + CASH_COBRANZASm3_Sum
+'CASH_Acreditaci\xc3\xb3n de Cupones' 
+if segmento = "Negocios Y Profesionales" and ('Cobranzas_Mes3') >= 350000\nor segmento = "Peque\xc3\xb1as Empresas"  and  ('Cobranzas_Mes3') >= 1000000\nor subsegmento = "Agro" and ('Cobranzas_Mes3') >= 1000000\nor subsegmento = "Agro Act Comercial" and ('Cobranzas_Mes3') >= 1000000\nor subsegmento = "Agro Nyp" and('Cobranzas_Mes3') >= 350000\nor subsegmento = "Cuentas Especiales" and ('Cobranzas_Mes3') >= 1000000\nor subsegmento = "Microemprendimientos Agro" and ('Cobranzas_Mes3') >= 350000\nor subsegmento = "Agro Red Plus" and ('Cobranzas_Mes3') >= 1000000\nthen 1 \nelse 0 \nendif
+'CASH_B2B D\xc3\xa9bitos' +\n'CASH_Pago a Proveedores - Plataforma Interbanking' +\n'CASH_Pago a Proveedores - Plataforma Macro' + \n'CASH_PAGOS AFIP' +\n'CASH_Transferencias D\xc3\xa9bitos'\n\n\n
+'CASH_Acreditaci\xc3\xb3n de Cupones' 
+if Monto_CPD_Mes1_Sum >0 then 1 else 0 endif
+CASH_COBRANZASm1_Sum + CASH_COBRANZASm2_Sum + CASH_COBRANZASm3_Sum
+if segmento = "Negocios Y Profesionales" and ('Pagos_Mes3') >= 350000 \nor segmento = "Peque\xc3\xb1as Empresas" and ('Pagos_Mes3') >= 1000000\nor subsegmento = "Agro" and ('Pagos_Mes3') >= 1000000\nor subsegmento = "Agro Act Comercial" and ('Pagos_Mes3') >= 1000000\nor subsegmento = "Agro Nyp" and ('Pagos_Mes3') >= 350000\nor subsegmento = "Cuentas Especiales" and ('Pagos_Mes3') >= 1000000\nor subsegmento = "Microemprendimientos Agro" and ('Pagos_Mes3') >= 450000\nor subsegmento = "Agro Red Plus" and ('Pagos_Mes3') >= 1000000\n\nthen 1 \nelse 0 \nendif
+if segmento = "Negocios Y Profesionales" and ('Pagos_Mes2') >= 350000 \nor segmento = "Peque\xc3\xb1as Empresas" and ('Pagos_Mes2') >= 1000000\nor subsegmento = "Agro" and ('Pagos_Mes2') >= 1000000\nor subsegmento = "Agro Act Comercial" and ('Pagos_Mes2') >= 1000000\nor subsegmento = "Agro Nyp" and ('Pagos_Mes2') >= 350000\nor subsegmento = "Cuentas Especiales" and ('Pagos_Mes2') >= 1000000\nor subsegmento = "Microemprendimientos Agro" and ('Pagos_Mes2') >= 350000\nor subsegmento = "Agro Red Plus" and ('Pagos_Mes2') >= 1000000\n\n\nthen 1 \nelse 0 \nendif
+'2025-09'
+1
+if segmento = "Consorcios" and ('Cobranzas_Mes3') >= 500000\nthen 1 \nelse 0 \nendif
+CASH_PAGOSm2 + CASH_PAGOSm1
+'2025-06'
+if segmento = "Negocios Y Profesionales" and ('Cupones_Mes2') >= 150000  \nor segmento = "Peque\xc3\xb1as Empresas" and ('Cupones_Mes2') >= 450000 \nor subsegmento = "Agro" and ('Cupones_Mes2') >= 450000\nor subsegmento = "Agro Act Comercial" and ('Cupones_Mes2' ) >= 450000\nor subsegmento = "Agro Nyp" and ('Cupones_Mes2') >= 150000\nor subsegmento = "Cuentas Especiales" and ('Cupones_Mes2') >= 450000\nor subsegmento = "Microemprendimientos Agro" and ('Cupones_Mes2') >= 150000\nor subsegmento = "Agro Red Plus" and ('Cupones_Mes2') >= 450000\nthen 1 \nelse 0 \nendif
+'2025-09'
+'2025-08'
+'2025-07'
+if segmento = "Negocios Y Profesionales" and ('CASH_COBRANZASm1_Sum') >= 350000\nor segmento = "Peque\xc3\xb1as Empresas"  and  ('CASH_COBRANZASm1_Sum') >= 1000000\nor subsegmento = "Agro" and ('CASH_COBRANZASm1_Sum') >= 1000000\nor subsegmento = "Agro Act Comercial" and ('CASH_COBRANZASm1_Sum') >= 1000000\nor subsegmento = "Agro Nyp" and('CASH_COBRANZASm1_Sum') >= 350000\nor subsegmento = "Cuentas Especiales" and ('CASH_COBRANZASm1_Sum') >= 1000000\nor subsegmento = "Microemprendimientos Agro" and ('CASH_COBRANZASm1_Sum') >= 350000\nor subsegmento = "Agro Red Plus" and ('CASH_COBRANZASm1_Sum') >= 1000000\nthen 1 \nelse 0 \nendif
+'2025-06'
+if (Monto_CPD_Mes1_Sum + Monto_CPD_Mes2_Sum) >0 then 1 else 0 endif
+'CASH_Recaudaciones' + \n'CASH_Transferencias Cr\xc3\xa9ditos' + \n'CASH_Valores al Cobro' \n\n\n
+'CASH_Recaudaciones' + \n'CASH_Transferencias Cr\xc3\xa9ditos' + \n'CASH_Valores al Cobro' \n\n\n
+'2025-08'
+if segmento = "Negocios Y Profesionales" and ('Cobranzas_Mes3') >= 350000\nor segmento = "Peque\xc3\xb1as Empresas"  and  ('Cobranzas_Mes3') >= 1000000\nor subsegmento = "Agro" and ('Cobranzas_Mes3') >= 1000000\nor subsegmento = "Agro Act Comercial" and ('Cobranzas_Mes3') >= 1000000\nor subsegmento = "Agro Nyp" and('Cobranzas_Mes3') >= 350000\nor subsegmento = "Cuentas Especiales" and ('Cobranzas_Mes3') >= 1000000\nor subsegmento = "Microemprendimientos Agro" and ('Cobranzas_Mes3') >= 350000\nor subsegmento = "Agro Red Plus" and ('Cobranzas_Mes3') >= 1000000\nthen 1 \nelse 0 \nendif
+'CASH_B2B D\xc3\xa9bitos' +\n'CASH_Pago a Proveedores - Plataforma Interbanking' +\n'CASH_Pago a Proveedores - Plataforma Macro' + \n'CASH_PAGOS AFIP' +\n'CASH_Transferencias D\xc3\xa9bitos'\n\n\n
+'CASH_Recaudaciones' + \n'CASH_Transferencias Cr\xc3\xa9ditos' + \n'CASH_Valores al Cobro' \n\n\n
+'2025-08'
+if segmento = "Negocios Y Profesionales" and ('Cobranzas_Mes2') >= 350000\nor segmento = "Peque\xc3\xb1as Empresas"  and  ('Cobranzas_Mes2') >= 1000000\nor subsegmento = "Agro" and ('Cobranzas_Mes2') >= 1000000\nor subsegmento = "Agro Act Comercial" and ('Cobranzas_Mes2') >= 1000000\nor subsegmento = "Agro Nyp" and('Cobranzas_Mes2') >= 350000\nor subsegmento = "Cuentas Especiales" and ('Cobranzas_Mes2') >= 1000000\nor subsegmento = "Microemprendimientos Agro" and ('Cobranzas_Mes2') >= 350000\nor subsegmento = "Agro Red Plus" and ('Cobranzas_Mes2') >= 1000000\nthen 1 \nelse 0 \nendif
+if segmento = "Negocios Y Profesionales" and ('CASH_COBRANZASp1' + 'CASH_COBRANZASp2' + 'CASH_COBRANZASp3') >= 350000\nor segmento = "Peque\xc3\xb1as Empresas"  and  ('CASH_COBRANZASp1' + 'CASH_COBRANZASp2' + 'CASH_COBRANZASp3') >= 1000000\nor subsegmento = "Agro" and ('CASH_COBRANZASp1' + 'CASH_COBRANZASp2' + 'CASH_COBRANZASp3') >= 1000000\nor subsegmento = "Agro Act Comercial" and ('CASH_COBRANZASp1' + 'CASH_COBRANZASp2' + 'CASH_COBRANZASp3') >= 1000000\nor subsegmento = "Agro Nyp" and('CASH_COBRANZASp1' + 'CASH_COBRANZASp2' + 'CASH_COBRANZASp3') >= 350000\nor subsegmento = "Cuentas Especiales" and ('CASH_COBRANZASp1' + 'CASH_COBRANZASp2' + 'CASH_COBRANZASp3') >= 1000000\nor subsegmento = "Microemprendimientos Agro" and ('CASH_COBRANZASp1' + 'CASH_COBRANZASp2' + 'CASH_COBRANZASp3') >= 350000\nor subsegmento = "Agro Red Plus" and ('CASH_COBRANZASp1' + 'CASH_COBRANZASp2' + 'CASH_COBRANZASp3') >= 1000000\nthen 1 \nelse 0 \nendif
+if Cant_Ctas_TC_Sum > 0 \nthen 1 \nelse 0 \nendif
+'CASH_Acreditaci\xc3\xb3n de Cupones' 
+'CASH_B2B D\xc3\xa9bitos' +\n'CASH_Pago a Proveedores - Plataforma Interbanking' +\n'CASH_Pago a Proveedores - Plataforma Macro' + \n'CASH_PAGOS AFIP' +\n'CASH_Transferencias D\xc3\xa9bitos'\n\n\n
+if segmento = "Negocios Y Profesionales" and ('Pagos_Mes2') >= 350000 \nor segmento = "Peque\xc3\xb1as Empresas" and ('Pagos_Mes2') >= 1000000\nor subsegmento = "Agro" and ('Pagos_Mes2') >= 1000000\nor subsegmento = "Agro Act Comercial" and ('Pagos_Mes2') >= 1000000\nor subsegmento = "Agro Nyp" and ('Pagos_Mes2') >= 350000\nor subsegmento = "Cuentas Especiales" and ('Pagos_Mes2') >= 1000000\nor subsegmento = "Microemprendimientos Agro" and ('Pagos_Mes2') >= 350000\nor subsegmento = "Agro Red Plus" and ('Pagos_Mes2') >= 1000000\n\n\nthen 1 \nelse 0 \nendif
+CASH_PAGOSm2 + CASH_PAGOSm1
+CASH_COBRANZASm1 + CASH_COBRANZASm2
+'CASH_Acreditaci\xc3\xb3n de Cupones' 
+if segmento = "Peque\xc3\xb1as Empresas" and Importe >=500000 or \nsegmento = "Negocios Y Profesionales" and Importe >=100000 or\nsegmento = "Agro" and Importe >=500000\nthen 1 else 0 endif
+'CASH_Recaudaciones' + \n'CASH_Transferencias Cr\xc3\xa9ditos' + \n'CASH_Valores al Cobro' \n\n\n
+'TC_Amex'\n+'TC_MC'\n+'TC_MC - Makro'\n+'TC_Visa'\n+'TC_Otras'
+if segmento = "Negocios Y Profesionales" and ('Cuponesm1_Sum') >= 150000  \nor segmento = "Peque\xc3\xb1as Empresas" and ('Cuponesm1_Sum' ) >= 450000 \nor subsegmento = "Agro" and ('Cuponesm1_Sum') >= 300000\nor subsegmento = "Agro Act Comercial" and ('Cuponesm1_Sum' ) >= 450000\nor subsegmento = "Agro Nyp" and ('Cuponesm1_Sum' ) >= 150000\nor subsegmento = "Cuentas Especiales" and ('Cuponesm1_Sum' ) >= 450000\nor subsegmento = "Microemprendimientos Agro" and ('Cuponesm1_Sum') >= 150000\nor subsegmento = "Agro Red Plus" and ('Cuponesm1_Sum') >= 450000\nthen 1 \nelse 0 \nendif
+'CASH_B2B D\xc3\xa9bitos' +\n'CASH_Pago a Proveedores - Plataforma Interbanking' +\n'CASH_Pago a Proveedores - Plataforma Macro' + \n'CASH_PAGOS AFIP' +\n'CASH_Transferencias D\xc3\xa9bitos'\n\n\n
+'TC_Amex'\n+'TC_MC'\n+'TC_MC - Makro'\n+'TC_Visa'\n+'TC_Otras'
+if Flag_Acuerdo_ab >=1 then 1 else 0\nendif 
+CASH_PAGOSm2 + CASH_PAGOSm1
+if segmento = "Negocios Y Profesionales" and ('Cuponesp1' + 'Cuponesp2' + 'Cuponesp3') >= 150000 \nor segmento = "Peque\xc3\xb1as Empresas" and ('Cuponesp1' + 'Cuponesp2' + 'Cuponesp3') >= 450000 \nor subsegmento = "Agro" and ('Cuponesp1' + 'Cuponesp2' + 'Cuponesp3') >= 450000\nor subsegmento = "Agro Act Comercial" and ('Cuponesp1' + 'Cuponesp2' + 'Cuponesp3') >= 450000\nor subsegmento = "Agro Nyp" and ('Cuponesp1' + 'Cuponesp2' + 'Cuponesp3') >= 150000\nor subsegmento = "Cuentas Especiales" and ('Cuponesp1' + 'Cuponesp2' + 'Cuponesp3') >= 450000\nor subsegmento = "Microemprendimientos Agro" and ('Cuponesp1' + 'Cuponesp2' + 'Cuponesp3') >= 150000\nor subsegmento = "Agro Red Plus" and ('Cuponesp1' + 'Cuponesp2' + 'Cuponesp3') >= 450000\nthen 1 \nelse 0 \nendif
+1
+CASH_COBRANZASm1 + CASH_COBRANZASm2
+'CASH_Recaudaciones' + \n'CASH_Transferencias Cr\xc3\xa9ditos' + \n'CASH_Valores al Cobro' \n\n\n
+if segmento = "Negocios Y Profesionales" and ('Cobranzas_Mes3') >= 350000\nor segmento = "Peque\xc3\xb1as Empresas"  and  ('Cobranzas_Mes3') >= 1000000\nor subsegmento = "Agro" and ('Cobranzas_Mes3') >= 1000000\nor subsegmento = "Agro Act Comercial" and ('Cobranzas_Mes3') >= 1000000\nor subsegmento = "Agro Nyp" and('Cobranzas_Mes3') >= 350000\nor subsegmento = "Cuentas Especiales" and ('Cobranzas_Mes3') >= 1000000\nor subsegmento = "Microemprendimientos Agro" and ('Cobranzas_Mes3') >= 350000\nor subsegmento = "Agro Red Plus" and ('Cobranzas_Mes3') >= 1000000\nthen 1 \nelse 0 \nendif
+if segmento = "Consorcios" and ('CASH_PAGOSp1' + 'CASH_PAGOSp2' + 'CASH_PAGOSp3') >= 500000\n\n\nthen 1 \nelse 0 \nendif
+'2025-05'
+'CASH_Acreditaci\xc3\xb3n de Cupones' 
+if segmento = "Consorcios" and ('Pagos_Mes2') >= 500000\n\nthen 1 \nelse 0 \nendif
+if TN_Sum >=30 then 1 else 0 endif
+'CASH_Acreditaci\xc3\xb3n de Cupones' 
+if segmento = "Negocios Y Profesionales" and ('CASH_PAGOSp1' + 'CASH_PAGOSp2' + 'CASH_PAGOSp3') >= 350000 \nor segmento = "Peque\xc3\xb1as Empresas" and ('CASH_PAGOSp1' + 'CASH_PAGOSp2' + 'CASH_PAGOSp3') >= 1000000\nor subsegmento = "Agro" and ('CASH_PAGOSp1' + 'CASH_PAGOSp2' + 'CASH_PAGOSp3') >= 1000000\nor subsegmento = "Agro Act Comercial" and ('CASH_PAGOSp1' + 'CASH_PAGOSp2' + 'CASH_PAGOSp3') >= 1000000\nor subsegmento = "Agro Nyp" and ('CASH_PAGOSp1' + 'CASH_PAGOSp2' + 'CASH_PAGOSp3') >= 350000\nor subsegmento = "Cuentas Especiales" and ('CASH_PAGOSp1' + 'CASH_PAGOSp2' + 'CASH_PAGOSp3') >= 1000000\nor subsegmento = "Microemprendimientos Agro" and ('CASH_PAGOSp1' + 'CASH_PAGOSp2' + 'CASH_PAGOSp3') >= 350000\nor subsegmento = "Agro Red Plus" and ('CASH_PAGOSp1' + 'CASH_PAGOSp2' + 'CASH_PAGOSp3') >= 1000000\n\nthen 1 \nelse 0 \nendif
+if segmento = "Negocios Y Profesionales" and ('Cupones_Mes3') >= 150000  \nor segmento = "Peque\xc3\xb1as Empresas" and ('Cupones_Mes3') >= 450000 \nor subsegmento = "Agro" and ('Cupones_Mes3') >= 450000\nor subsegmento = "Agro Act Comercial" and ('Cupones_Mes3') >= 450000\nor subsegmento = "Agro Nyp" and ('Cupones_Mes3') >= 150000\nor subsegmento = "Cuentas Especiales" and ('Cupones_Mes3') >= 450000\nor subsegmento = "Microemprendimientos Agro" and ('Cupones_Mes3') >= 150000\nor subsegmento = "Agro Red Plus" and ('Cupones_Mes3') >= 450000\nthen 1 \nelse 0 \nendif
+'2025-09'
+if segmento = "Negocios Y Profesionales" and ('CASH_COBRANZASm1_Sum') >= 350000\nor segmento = "Peque\xc3\xb1as Empresas"  and  ('CASH_COBRANZASm1_Sum') >= 1000000\nor subsegmento = "Agro" and ('CASH_COBRANZASm1_Sum') >= 1000000\nor subsegmento = "Agro Act Comercial" and ('CASH_COBRANZASm1_Sum') >= 1000000\nor subsegmento = "Agro Nyp" and('CASH_COBRANZASm1_Sum') >= 350000\nor subsegmento = "Cuentas Especiales" and ('CASH_COBRANZASm1_Sum') >= 1000000\nor subsegmento = "Microemprendimientos Agro" and ('CASH_COBRANZASm1_Sum') >= 350000\nor subsegmento = "Agro Red Plus" and ('CASH_COBRANZASm1_Sum') >= 1000000\nthen 1 \nelse 0 \nendif
+CASH_PAGOSm2_Sum + CASH_PAGOSm1_Sum + CASH_PAGOSm3_Sum
+CASH_PAGOSm2_Sum + CASH_PAGOSm1_Sum + CASH_PAGOSm3_Sum
+'CASH_Recaudaciones' + \n'CASH_Transferencias Cr\xc3\xa9ditos' + \n'CASH_Valores al Cobro' \n\n\n
+if segmento = "Negocios Y Profesionales" and ('Cuponesm1_Sum') >= 150000  \nor segmento = "Peque\xc3\xb1as Empresas" and ('Cuponesm1_Sum' ) >= 450000 \nor subsegmento = "Agro" and ('Cuponesm1_Sum') >= 300000\nor subsegmento = "Agro Act Comercial" and ('Cuponesm1_Sum' ) >= 450000\nor subsegmento = "Agro Nyp" and ('Cuponesm1_Sum' ) >= 150000\nor subsegmento = "Cuentas Especiales" and ('Cuponesm1_Sum' ) >= 450000\nor subsegmento = "Microemprendimientos Agro" and ('Cuponesm1_Sum') >= 150000\nor subsegmento = "Agro Red Plus" and ('Cuponesm1_Sum') >= 450000\nthen 1 \nelse 0 \nendif
+if segmento = "Negocios Y Profesionales" and ('Pagos_Mes3') >= 350000 \nor segmento = "Peque\xc3\xb1as Empresas" and ('Pagos_Mes3') >= 1000000\nor subsegmento = "Agro" and ('Pagos_Mes3') >= 1000000\nor subsegmento = "Agro Act Comercial" and ('Pagos_Mes3') >= 1000000\nor subsegmento = "Agro Nyp" and ('Pagos_Mes3') >= 350000\nor subsegmento = "Cuentas Especiales" and ('Pagos_Mes3') >= 1000000\nor subsegmento = "Microemprendimientos Agro" and ('Pagos_Mes3') >= 450000\nor subsegmento = "Agro Red Plus" and ('Pagos_Mes3') >= 1000000\n\nthen 1 \nelse 0 \nendif
+'CASH_Acreditaci\xc3\xb3n de Cupones' 
+'2025-07'
+1
+if segmento = "Negocios Y Profesionales" and ('CASH_PAGOSm1_Sum') >= 350000 \nor segmento = "Peque\xc3\xb1as Empresas" and ('CASH_PAGOSm1_Sum') >= 1000000\nor subsegmento = "Agro" and ('CASH_PAGOSm1_Sum') >= 1000000\nor subsegmento = "Agro Act Comercial" and ('CASH_PAGOSm1_Sum') >= 1000000\nor subsegmento = "Agro Nyp" and ('CASH_PAGOSm1_Sum') >= 350000\nor subsegmento = "Cuentas Especiales" and ('CASH_PAGOSm1_Sum') >= 1000000\nor subsegmento = "Microemprendimientos Agro" and ('CASH_PAGOSm1_Sum') >= 350000\nor subsegmento = "Agro Red Plus" and ('CASH_PAGOSm1_Sum') >= 1000000\n\nthen 1 \nelse 0 \nendif
+if segmento = "Negocios Y Profesionales" and ('Cobranzas_Mes2') >= 350000\nor segmento = "Peque\xc3\xb1as Empresas"  and  ('Cobranzas_Mes2') >= 1000000\nor subsegmento = "Agro" and ('Cobranzas_Mes2') >= 1000000\nor subsegmento = "Agro Act Comercial" and ('Cobranzas_Mes2') >= 1000000\nor subsegmento = "Agro Nyp" and('Cobranzas_Mes2') >= 350000\nor subsegmento = "Cuentas Especiales" and ('Cobranzas_Mes2') >= 1000000\nor subsegmento = "Microemprendimientos Agro" and ('Cobranzas_Mes2') >= 350000\nor subsegmento = "Agro Red Plus" and ('Cobranzas_Mes2') >= 1000000\nthen 1 \nelse 0 \nendif
+'2025-09'
+'CASH_Acreditaci\xc3\xb3n de Cupones' 
+'CASH_B2B D\xc3\xa9bitos' +\n'CASH_Pago a Proveedores - Plataforma Interbanking' +\n'CASH_Pago a Proveedores - Plataforma Macro' + \n'CASH_PAGOS AFIP' +\n'CASH_Transferencias D\xc3\xa9bitos'\n\n\n
+if segmento = "Negocios Y Profesionales" and ('Cobranzas_Mes3') >= 350000\nor segmento = "Peque\xc3\xb1as Empresas"  and  ('Cobranzas_Mes3') >= 1000000\nor subsegmento = "Agro" and ('Cobranzas_Mes3') >= 1000000\nor subsegmento = "Agro Act Comercial" and ('Cobranzas_Mes3') >= 1000000\nor subsegmento = "Agro Nyp" and('Cobranzas_Mes3') >= 350000\nor subsegmento = "Cuentas Especiales" and ('Cobranzas_Mes3') >= 1000000\nor subsegmento = "Microemprendimientos Agro" and ('Cobranzas_Mes3') >= 350000\nor subsegmento = "Agro Red Plus" and ('Cobranzas_Mes3') >= 1000000\nthen 1 \nelse 0 \nendif
+if Flag_Acuerdo2 = 0 and ( segmento = "Peque\xc3\xb1as Empresas" and saldo_acuerdo >=100000 or \nsegmento = "Negocios Y Profesionales" and saldo_acuerdo >=10000 or\nsegmento = "Agro" and saldo_acuerdo >=100000)\nthen 1 else Flag_Acuerdo2\n endif\n
+if Monto_CPD_Mes0_Sum >0 then 1 else 0 endif
+if Cotizacion_CS_Sum >= 1000 then 1 else 0 endif
+'CASH_Recaudaciones' + \n'CASH_Transferencias Cr\xc3\xa9ditos' + \n'CASH_Valores al Cobro' \n\n\n
+'CS-BE - Flag_Cupones' +\n'CS-BE - Flag_Pagos' +\n'CS-BE - Flag_Cobranzas' + \n'CS-BE - Flag_Acred_PS' +\n'CS-BE - Flag_TC' +\n'Flaq_CPD' +\n'Flag_Acuerdo' +\n'CS-BE - Flag_Cartera_Activa'
+CASH_COBRANZASm1 + CASH_COBRANZASm2
+if segmento = "Peque\xc3\xb1as Empresas" and Importe >=500000 or \nsegmento = "Negocios Y Profesionales" and Importe >=100000 or\nsubsegmento = "Agro" and Importe >=1000000 or \nsubsegmento = "Agro Act Comercial" and Importe >=1000000 or \nsubsegmento = "Cuentas Especiales" and Importe >=1000000 or \nsubsegmento = "Agro Red Plus" and Importe >=1000000 or \nsubsegmento = "Agro Nyp" and Importe >=500000 or \nsubsegmento = "Microemprendimientos Agro" and Importe >=500000\nthen 1 else 0 endif
+if Flag_Acuerdo_ab >=1 then 1 else 0\nendif 
+if segmento = "Negocios Y Profesionales" and ('Cupones_Mes3') >= 150000  \nor segmento = "Peque\xc3\xb1as Empresas" and ('Cupones_Mes3') >= 450000 \nor subsegmento = "Agro" and ('Cupones_Mes3') >= 450000\nor subsegmento = "Agro Act Comercial" and ('Cupones_Mes3') >= 450000\nor subsegmento = "Agro Nyp" and ('Cupones_Mes3') >= 150000\nor subsegmento = "Cuentas Especiales" and ('Cupones_Mes3') >= 450000\nor subsegmento = "Microemprendimientos Agro" and ('Cupones_Mes3') >= 150000\nor subsegmento = "Agro Red Plus" and ('Cupones_Mes3') >= 450000\nthen 1 \nelse 0 \nendif
+'CASH_Recaudaciones' + \n'CASH_Transferencias Cr\xc3\xa9ditos' + \n'CASH_Valores al Cobro' \n\n\n
+Cuponesm2_Sum + Cuponesm1_Sum + Cuponesm3_Sum
+CASH_PAGOSm2_Sum + CASH_PAGOSm1_Sum + CASH_PAGOSm3_Sum
+'CASH_B2B D\xc3\xa9bitos' +\n'CASH_Pago a Proveedores - Plataforma Interbanking' +\n'CASH_Pago a Proveedores - Plataforma Macro' + \n'CASH_PAGOS AFIP' +\n'CASH_Transferencias D\xc3\xa9bitos'\n\n\n
+if Cant_Ctas_TC_Sum > 0 \nthen 1 \nelse 0 \nendif
+'2025-07'
+'CASH_Recaudaciones' + \n'CASH_Transferencias Cr\xc3\xa9ditos' + \n'CASH_Valores al Cobro' \n\n\n
+'CASH_Acreditaci\xc3\xb3n de Cupones' 
+'CASH_B2B D\xc3\xa9bitos' +\n'CASH_Pago a Proveedores - Plataforma Interbanking' +\n'CASH_Pago a Proveedores - Plataforma Macro' + \n'CASH_PAGOS AFIP' +\n'CASH_Transferencias D\xc3\xa9bitos'\n\n\n
+CASH_COBRANZASm1 + CASH_COBRANZASm2
+CASH_COBRANZASm1_Sum + CASH_COBRANZASm2_Sum + CASH_COBRANZASm3_Sum
+'CASH_Acreditaci\xc3\xb3n de Cupones' 
+if TN_Sum >=30 then 1 else 0 endif
+if segmento = "Negocios Y Profesionales" and ('Cuponesp1' + 'Cuponesp2' + 'Cuponesp3') >= 150000 \nor segmento = "Peque\xc3\xb1as Empresas" and ('Cuponesp1' + 'Cuponesp2' + 'Cuponesp3') >= 450000 \nor subsegmento = "Agro" and ('Cuponesp1' + 'Cuponesp2' + 'Cuponesp3') >= 450000\nor subsegmento = "Agro Act Comercial" and ('Cuponesp1' + 'Cuponesp2' + 'Cuponesp3') >= 450000\nor subsegmento = "Agro Nyp" and ('Cuponesp1' + 'Cuponesp2' + 'Cuponesp3') >= 150000\nor subsegmento = "Cuentas Especiales" and ('Cuponesp1' + 'Cuponesp2' + 'Cuponesp3') >= 450000\nor subsegmento = "Microemprendimientos Agro" and ('Cuponesp1' + 'Cuponesp2' + 'Cuponesp3') >= 150000\nor subsegmento = "Agro Red Plus" and ('Cuponesp1' + 'Cuponesp2' + 'Cuponesp3') >= 450000\nthen 1 \nelse 0 \nendif
+'CASH_Acreditaci\xc3\xb3n de Cupones' 
+if (Monto_CPD_Mes1_Sum + Monto_CPD_Mes2_Sum) >0 then 1 else 0 endif
+if segmento = "Consorcios" and ('CASH_PAGOSm1_Sum') >= 500000\n\n\nthen 1 \nelse 0 \nendif
+if Flag_Acuerdo2 = 0 and ( segmento = "Peque\xc3\xb1as Empresas" and saldo_acuerdo >=100000 or \nsegmento = "Negocios Y Profesionales" and saldo_acuerdo >=10000 or\nsegmento = "Agro" and saldo_acuerdo >=100000)\nthen 1 else Flag_Acuerdo2\n endif\n
+Cuponesm2_Sum + Cuponesm1_Sum + Cuponesm3_Sum
+'CASH_Acreditaci\xc3\xb3n de Cupones' 
+if segmento = "Negocios Y Profesionales" and ('CASH_PAGOSp1' + 'CASH_PAGOSp2' + 'CASH_PAGOSp3') >= 350000 \nor segmento = "Peque\xc3\xb1as Empresas" and ('CASH_PAGOSp1' + 'CASH_PAGOSp2' + 'CASH_PAGOSp3') >= 1000000\nor subsegmento = "Agro" and ('CASH_PAGOSp1' + 'CASH_PAGOSp2' + 'CASH_PAGOSp3') >= 1000000\nor subsegmento = "Agro Act Comercial" and ('CASH_PAGOSp1' + 'CASH_PAGOSp2' + 'CASH_PAGOSp3') >= 1000000\nor subsegmento = "Agro Nyp" and ('CASH_PAGOSp1' + 'CASH_PAGOSp2' + 'CASH_PAGOSp3') >= 350000\nor subsegmento = "Cuentas Especiales" and ('CASH_PAGOSp1' + 'CASH_PAGOSp2' + 'CASH_PAGOSp3') >= 1000000\nor subsegmento = "Microemprendimientos Agro" and ('CASH_PAGOSp1' + 'CASH_PAGOSp2' + 'CASH_PAGOSp3') >= 350000\nor subsegmento = "Agro Red Plus" and ('CASH_PAGOSp1' + 'CASH_PAGOSp2' + 'CASH_PAGOSp3') >= 1000000\n\nthen 1 \nelse 0 \nendif
+'CASH_Acreditaci\xc3\xb3n de Cupones' 
+'CASH_Recaudaciones' + \n'CASH_Transferencias Cr\xc3\xa9ditos' + \n'CASH_Valores al Cobro' \n\n\n
+if TN_Sum >=30 then 1 else 0 endif
+'CASH_B2B D\xc3\xa9bitos' +\n'CASH_Pago a Proveedores - Plataforma Interbanking' +\n'CASH_Pago a Proveedores - Plataforma Macro' + \n'CASH_PAGOS AFIP' +\n'CASH_Transferencias D\xc3\xa9bitos'\n\n\n
+'CASH_Recaudaciones' + \n'CASH_Transferencias Cr\xc3\xa9ditos' + \n'CASH_Valores al Cobro' \n\n\n
+if segmento = "Consorcios" and ('CASH_COBRANZASp1' + 'CASH_COBRANZASp2' + 'CASH_COBRANZASp3') >= 500000\n\nthen 1 \nelse 0 \nendif
+CASH_COBRANZASm1_Sum + CASH_COBRANZASm2_Sum + CASH_COBRANZASm3_Sum
+if Cotizacion_CS_Sum >= 1000 then 1 else 0 endif
+if segmento = "Negocios Y Profesionales" and ('Pagos_Mes3') >= 350000 \nor segmento = "Peque\xc3\xb1as Empresas" and ('Pagos_Mes3') >= 1000000\nor subsegmento = "Agro" and ('Pagos_Mes3') >= 1000000\nor subsegmento = "Agro Act Comercial" and ('Pagos_Mes3') >= 1000000\nor subsegmento = "Agro Nyp" and ('Pagos_Mes3') >= 350000\nor subsegmento = "Cuentas Especiales" and ('Pagos_Mes3') >= 1000000\nor subsegmento = "Microemprendimientos Agro" and ('Pagos_Mes3') >= 450000\nor subsegmento = "Agro Red Plus" and ('Pagos_Mes3') >= 1000000\n\nthen 1 \nelse 0 \nendif
+'CASH_B2B D\xc3\xa9bitos' +\n'CASH_Pago a Proveedores - Plataforma Interbanking' +\n'CASH_Pago a Proveedores - Plataforma Macro' + \n'CASH_PAGOS AFIP' +\n'CASH_Transferencias D\xc3\xa9bitos'\n\n\n
+'CASH_B2B D\xc3\xa9bitos' +\n'CASH_Pago a Proveedores - Plataforma Interbanking' +\n'CASH_Pago a Proveedores - Plataforma Macro' + \n'CASH_PAGOS AFIP' +\n'CASH_Transferencias D\xc3\xa9bitos'\n\n\n
