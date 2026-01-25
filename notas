@@ -166,3 +166,21 @@ V> select:
 > derive:
 > filler:
 > filter:
+
+PENDIENTE: manejar supernodos
+PENDIENTE: descripcion de cada nodo --> string de comentario para agregar en el SQL
+PENDIENTE: Logica de CTEs
+PENDIENTE: logica de @OFFSET y @INDEX (translator)
+
+estructura de carpetas:
+ruta1/
+	raw_nodos.txt
+	parametros.sql --> definiciones que se quieren correr al principio
+	prioridad_nodos.txt --> Lista con orden para override el orden automatico (no es necesario que incluya todos los nodos)
+	/* creados por el script */
+	intermediate/nodos.json
+	intermediate/clean_nodos.json
+	PENDIENTE: intermediate/nodos_terminales/(nodo) --> incluir ahi la lista de nodos dependientes en orden de ejecucion
+	sql/*.sql --> sql creados para cada nodo terminal
+	sql/verbose/*.sql --> sql creados para cada nodo terminal pero con comentarios
+	
