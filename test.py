@@ -9,6 +9,7 @@ from core.sql_nodes import (
 	DistinctNode,
 	MergeNode,
 	SelectNode,
+	DeriveNode,
 	)
 from core.file_handler import cargar_nodos
 
@@ -44,4 +45,6 @@ if tipo_nodo == "Merge":
 if tipo_nodo == "Select":
 	nodo = SelectNode(nsn)
 
+if tipo_nodo == "Derive":
+	nodo = DeriveNode(nsn)
 print(nodo.to_sql())
