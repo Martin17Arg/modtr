@@ -1,3 +1,5 @@
+if Age < 18 then \"Minor\" elseif Age < 65 then \"Adult\" else \"Senior\" endif
+None
 log(@TODAY)
 log(@OFFSET)
 log(@FIELD)
