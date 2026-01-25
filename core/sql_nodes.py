@@ -12,6 +12,7 @@ class SQLNode:
 		self.id = ns.get("node_id")
 		self.type = ns.get("node_type")
 		self.fields = ns.get("columns",{})
+		self.label = ns.get("node_label")
 		self.properties = ns.get("properties",{})
 		
 		self.predecessors = ns.get("predecessors",[])
@@ -280,28 +281,58 @@ class DeriveNode(SQLNode):
 			self.fields = self.str_to_list(self.properties.get("fields","[]"))
 			self.add_as = self.properties.get("add_as","Suffix")
 			self.extension = self.properties.get("name_extension","")
+			clem_formula = self.properties.get("formula_expr")
+			self.formula = translate_formula(clem_formula)
 		else:
-			self.new_name = self.properties.get("new_name")
+			self.new_name = self.properties.get("new_name",self.label)
 
 		if self.type == "Formula":
 			clem_formula = self.properties.get("formula_expr")
 			self.formula = translate_formula(clem_formula)
-		elif: self.type == "Flag":
-			self.
 
+		elif self.type == "Flag":
+			self.flag_true = self.properties.get("flag_true")
+			self.flag_false = self.properties.get("flag_false")
+			self.flag_expr = translate_formula(self.properties.get("flag_expr"))
+
+		elif self.type == "Conditional":
+			self.cond_if_cond 	= translate_formula(self.properties.get("cond_if_cond"))
+			self.cond_then_expr	= translate_formula(self.properties.get("cond_then_expr"))
+			self.cond_else_expr = translate_formula(self.properties.get("cond_else_expr"))
+
+		elif self.type == "Count":
+			self.count_initial_val = int(self.properties.get("count_initial_value","0"))
+			self.count_inc_condition = translate_formula(self.properties.get("count_inc_condition","True"))
+			self.count_inc_expression = translate_formula(self.properties.get("count_inc_condition","1"))
+			self.count_reset_condition = translate_formula(self.properties.get("count_inc_condition","False"))
+
+	def new_name_for_multiple(self,field):
+		if self.add_as == "Suffix": return f'{field}_{self.extension}'
+		else: return f'{self.extension}_{field}'
 
 	def to_sql(self):
-		#Formula + Single
-		if self.type == "Formula" self.mode == "Single":	
-			# SELECT o.*,{formula_sql} AS {new_name} FROM cte_source 
-			sql_query = f'SELECT o.*, {self.formula} AS {self.new_name} FROM cte_{self.source}'
+		
 		#Formula + Multiple
-		elif self.type == "Formula" self.mode == "Multiple":	
-		#Conditional + Single
-		#Conditional + Multiple
-		#Flag + Single
-		#Flag + Multiple
-		#Count + Single
-		#Count + Multiple
-	
+		if self.mode == "Multiple": # No testeado	
+			fields_text = list()
+			for f in self.fields:
+				fe = new_name_for_multiple(f)
+				fields_text.append(f'{self.formula.replace("@FIELD",f)} AS {self.fe}')
+
+			sql_query = f'SELECT o.*,{",".join(fields_text)} FROM cte_{self_source} o'
+		#Formula + Single || Set
+		elif self.type == "Formula" and self.mode == "Single" or self.type == "Set":	
+			# SELECT o.*,{formula_sql} AS {new_name} FROM cte_source o
+			sql_query = f'SELECT o.*, {self.formula} AS {self.new_name} FROM cte_{self.source} o'
+		#Flag
+		elif self.type == "Flag":
+			sql_query = f'IF({self.flag_expr},{self.flag_true},{self.flag_false}) AS {self.new_name}'
+		#Conditional
+		elif self.type == "Conditional":
+			sql_query = f'IF({self.cond_if_cond},{self.cond_then_expr},{self.cond_else_expr}) AS {self.new_name}'
+		#Count
+		elif self.type == "Count":
+			sql_query = f'WITH group_ids AS (SELECT o.*,SUM(IF({self.count_reset_cond},1,0)) OVER (ORDER BY (SELECT NULL) ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS island_id FROM cte_{self.source}) SELECT * EXCEPT(island_id), SUM(CASE WHEN {self.count_inc_condition} THEN {self.count_inc_expression} ELSE 0 END) OVER (PARTITION BY island_id ORDER BY ROW_NUMBER()) + {self.count_initial_val} as {self.new_name} FROM group_ids'
+		else :sql_query = None
+
 		return sql_query
