@@ -365,9 +365,9 @@ class FillerNode(SQLNode):
 class FilterNode(SQLNode):
 	def __init__(self,ns):
 		super().__init__(ns)
-		self.default_include = self.properties("default_include","True") # True -> Incluir campos no listados
-		self.new_name = self.properties("new_name",{})
-		self.include = self.properties("new_name",{})
+		self.default_include = self.properties.get("default_include","True") # True -> Incluir campos no listados
+		self.new_name = self.properties.get("new_name",{})
+		self.include = self.properties.get("new_name",{})
 		self.source = self.predecessors[0]
 
 	def to_sql(self):
@@ -375,17 +375,24 @@ class FilterNode(SQLNode):
 		fields_included = set()
 		fields_renamed = list()
 		# self.fields: Columnas de salida
-		if self.default_include == True:
-			for f in self.include.keys():
-				if self.include[f] == False: fields_excluded.add(f)
+
+		# Campos incluidos por defecto
+		if self.default_include == "True":
+			fields_renamed = (f in self.new_name,keys())
+			fields_excluded = (f in f,inc for self.include.items() if str(inc) == "False" or f in fields_renamed)
+
+			if len(fields_excluded) == 0: 
+				sql_query = f'SELECT * FROM cte_{self.source}'
+			else: 
+				sql_query = f'SELECT * EXCEPT({",".join(fields_excluded)})'
+		
+		# Campos excluidos por defecto (self.default_include == False)
+		else:  
+			for f,inc in self.include.items():
+				if str(inc) == "True" and f not in self.new_names.keys(): fields_included.add(f)
 			
-			for f in self.new_name.keys(): fields_excluded.add(f)
-			if len(fields_excluded) == 0: sql_query = f'SELECT * FROM cte_{self.source}'
-			else: sql_query = f'SELECT * EXCEPT({",".join(fields_excluded)})'
-		else: # self.default_include == False
-			for f in self.include.keys():
-				if self.include[f] == True: fields_include.add(f)
-			for f in self.new_name.keys(): 
-				# Agregar con el nuevo alias y quitarlo del set de campos por defecto (fields_include)
-				fields_renamed.append(f'{f} AS {self.new_name[f]}')
-				fields_include.remove(f)
+			for old_name,new_name in self.new_name.items(): field_included.add(f'{old_name} AS {new_name}')
+
+			sql_query = f'SELECT {",".join(fields_included} FROM cte_{self.source}'
+
+		return sql_query
