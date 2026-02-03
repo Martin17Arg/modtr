@@ -378,13 +378,13 @@ class FilterNode(SQLNode):
 
 		# Campos incluidos por defecto
 		if self.default_include == "True":
-			fields_renamed = (f in self.new_name,keys())
-			fields_excluded = (f in f,inc for self.include.items() if str(inc) == "False" or f in fields_renamed)
+			fields_renamed = [f for f in self.new_name.keys()]
+			fields_excluded = {f for f,inc in self.include.items() if str(inc) == "False" or f in fields_renamed}
 
 			if len(fields_excluded) == 0: 
 				sql_query = f'SELECT * FROM cte_{self.source}'
 			else: 
-				sql_query = f'SELECT * EXCEPT({",".join(fields_excluded)})'
+				sql_query = f'SELECT * EXCEPT({",".join(fields_excluded)}) FROM cte_{self.source}'
 		
 		# Campos excluidos por defecto (self.default_include == False)
 		else:  
@@ -393,6 +393,6 @@ class FilterNode(SQLNode):
 			
 			for old_name,new_name in self.new_name.items(): field_included.add(f'{old_name} AS {new_name}')
 
-			sql_query = f'SELECT {",".join(fields_included} FROM cte_{self.source}'
+			sql_query = f'SELECT {",".join(fields_included)} FROM cte_{self.source}'
 
 		return sql_query
