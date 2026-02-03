@@ -10,6 +10,7 @@ from core.sql_nodes import (
 	MergeNode,
 	SelectNode,
 	DeriveNode,
+	FillerNode,
 	)
 from core.file_handler import cargar_nodos
 
@@ -23,28 +24,14 @@ tipo_nodo = sys.argv[2]
 
 print(n,tipo_nodo)
 
-if tipo_nodo == "Aggregate":
-	nodo = AggregateNode(nsn)
+if tipo_nodo 	== "Aggregate": 	nodo = AggregateNode(nsn)
+elif tipo_nodo 	== "Database": 		nodo = DatabaseNode(nsn)
+elif tipo_nodo 	== "ImportFile": 	nodo = ImportFileNode(nsn)	
+elif tipo_nodo 	== "Append": 		nodo = AppendNode(nsn)	
+elif tipo_nodo 	== "Distinct": 		nodo = DistinctNode(nsn)	
+elif tipo_nodo 	== "Merge": 		nodo = MergeNode(nsn)
+elif tipo_nodo 	== "Select": 		nodo = SelectNode(nsn)
+elif tipo_nodo 	== "Derive": 		nodo = DeriveNode(nsn)
+elif tipo_nodo 	== "Filler": 		nodo = FillerNode(nsn)
 
-if tipo_nodo == "Database":
-	nodo = DatabaseNode(nsn)
-	print("Procedure or query: ",nodo.procedure)
-
-if tipo_nodo == "ImportFile":
-	nodo = ImportFileNode(nsn)	
-
-if tipo_nodo == "Append":
-	nodo = AppendNode(nsn)	
-
-if tipo_nodo == "Distinct":
-	nodo = DistinctNode(nsn)	
-
-if tipo_nodo == "Merge":
-	nodo = MergeNode(nsn)
-
-if tipo_nodo == "Select":
-	nodo = SelectNode(nsn)
-
-if tipo_nodo == "Derive":
-	nodo = DeriveNode(nsn)
-print(nodo.to_sql())
+if tipo_nodo: print(nodo.to_sql())

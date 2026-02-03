@@ -162,9 +162,9 @@ V> aggregate:
 V> distinct:
 V> merge:
 V> select:
-> sort:
-> derive:
-> filler:
+V> sort:
+V> derive:
+V> filler:
 > filter:
 
 PENDIENTE: manejar supernodos
