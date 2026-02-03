@@ -140,9 +140,11 @@ def to_sql(node, parent_prec=0):
 
 		# WINDOWS 
 		elif fname == '@sum': return f"SUM({args_sql[0]}) OVER()"
-		elif fname == '@offset':
-			if len(args_sql) >= 3: 		return f"LAG({args_sql[0]}, {args_sql[2]}) OVER(ORDER BY {args_sql[1]})"
-			elif len(args_sql) == 2: 	return f"LAG({args_sql[0]}, 1) OVER(ORDER BY {args_sql[1]})"
+		elif fname == '@offset': # 0: field_name, 1: offset_value
+			field = args_sql[0]
+			offset_value = args_sql[1] if num_args >= 2 else "1"
+			func = "LAG" if int(offset_value) >= 0 else "LEAD"
+			return f'{func}({field},{abs(int(offset_value))}) OVER()'
 
 		# Default fallback
 		return f"{node.name}({', '.join(args_sql)})"
