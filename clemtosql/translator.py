@@ -139,7 +139,10 @@ def to_sql(node, parent_prec=0):
 		elif fname == '@null': return f"{args_sql[0]} IS NULL"
 
 		# WINDOWS 
-		elif fname == '@sum': return f"SUM({args_sql[0]}) OVER()"
+		elif fname == '@sum': 	return f"SUM({args_sql[0]}) OVER()"
+		elif fname == '@min': 	return f"MIN({args_sql[0]}) OVER()"
+		elif fname == '@max':	return f"MAX({args_sql[0]}) OVER()"
+		elif fname == '@index':	return "ROW_NUMBER() OVER()"
 		elif fname == '@offset': # 0: field_name, 1: offset_value
 			field = args_sql[0]
 			offset_value = args_sql[1] if num_args >= 2 else "1"
