@@ -165,12 +165,12 @@ V> select:
 V> sort:
 V> derive:
 V> filler:
-> filter:
+V> filter:
 
 PENDIENTE: manejar supernodos
 PENDIENTE: descripcion de cada nodo --> string de comentario para agregar en el SQL
 PENDIENTE: Logica de CTEs
-PENDIENTE: logica de @OFFSET y @INDEX (translator)
+PENDIENTE: logica de @OFFSET y @INDEX (translator) 
 
 estructura de carpetas:
 ruta1/

@@ -11,6 +11,7 @@ from core.sql_nodes import (
 	SelectNode,
 	DeriveNode,
 	FillerNode,
+	FilterNode,
 	)
 from core.file_handler import cargar_nodos
 
@@ -33,5 +34,6 @@ elif tipo_nodo 	== "Merge": 		nodo = MergeNode(nsn)
 elif tipo_nodo 	== "Select": 		nodo = SelectNode(nsn)
 elif tipo_nodo 	== "Derive": 		nodo = DeriveNode(nsn)
 elif tipo_nodo 	== "Filler": 		nodo = FillerNode(nsn)
+elif tipo_nodo 	== "Filter": 		nodo = FilterNode(nsn)
 
 if tipo_nodo: print(nodo.to_sql())
