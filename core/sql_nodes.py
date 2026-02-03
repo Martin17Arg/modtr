@@ -3,12 +3,13 @@ from core.file_handler import cargar_nodos
 from core.node_logic import lista_campos
 from clemtosql.main import translate_formula
 
-nodos_completo = cargar_nodos()
-campos_ruta = lista_campos(nodos_completo)
+#nodos_completo = cargar_nodos()
+#campos_ruta = lista_campos(nodos_completo)
 
 class SQLNode:
-	def __init__(self,ns):
+	def __init__(self,ns,all_nodes_dict):
 		self.id = ns.get("node_id")
+		self.all_nodes_dict = all_nodes_dict
 		self.type = ns.get("node_type")
 		self.fields = ns.get("columns",{})
 		self.label = ns.get("node_label")
@@ -26,6 +27,13 @@ class SQLNode:
 
 		self.nombre_cte = f'cte_{self.id}'
 		self.ORDER_MAP = {"Descending": "DESC", "Ascending":"ASC"}
+
+		# ChildNodes para Supernodo
+		self.child_nodes = [ node_data for node_data in self.all_nodes_dict.values() if node_data.get("parent") == self.id ]
+
+	def get_comment(self):
+		"""Comentario sobre el nodo"""
+		return f"/* NODE: {self.label} | TYPE: {self.type} | ID: {self.id} */"
 
 	def str_to_list(self,string):
 		return string.strip("[]").split(",")
@@ -56,7 +64,12 @@ class SQLNode:
 		return order_by_clause
 
 	def to_sql(self):
-		raise NotImplementedError("TODO")
+		from core.stream import Stream
+
+		internal_data = { nid: ndata for nid, ndata in self.all_nodes_dict.items() if ndata.get("parent") == self.id }
+		
+		internal_stream = Stream(internal_data)
+		return internal_stream.to_sql()
 
 # SOURCE NODES
 class DatabaseNode(SQLNode):
@@ -219,7 +232,7 @@ class MergeNode(SQLNode):
 		self.join_type = self.JOINS.get(self.join,"INNER JOIN")
 
 	def campos_predecesores(self,pred=0):
-		campos_predecesor = list(nodos_completo[self.predecessors[pred]]["columns"].keys())
+		campos_predecesor = list(self.all_nodes_dict[self.predecessors[pred]]["columns"].keys())
 		return campos_predecesor
 
 	def to_sql(self):
@@ -396,3 +409,68 @@ class FilterNode(SQLNode):
 			sql_query = f'SELECT {",".join(fields_included)} FROM cte_{self.source}'
 
 		return sql_query
+
+class SuperNode(SQLNode):
+	def __init__(self, ns, all_nodes_dict):
+		super().__init__(ns, all_nodes_dict)
+		
+		self.child_nodes_data = { nid: ndata for nid, ndata in all_nodes_dict.items() if ndata.get("parent") == self.id }
+		self.external_source = self.predecessors[0] if self.predecessors else None
+
+	def get_comment(self):
+		child_labels = [data.get("node_label", "Unnamed") for data in self.child_nodes_data.values()]
+		children_str = ", ".join(child_labels[:5])
+		if len(child_labels) > 5:
+			children_str += "..."
+
+		return (
+			f"/* \n"
+			f" * SUPERNODE: {self.label} (ID: {self.id})\n"
+			f" * ----------------------------------------\n"
+			f" * INTERNAL NODES: {children_str}\n"
+			f" */"
+		)
+
+	def to_sql(self):
+		from core.stream import Stream
+
+		if not self.child_nodes_data:
+			return f"/* SuperNode {self.id} has no children. Returning source. */\n" \
+				   f"SELECT * FROM cte_{self.external_source}"
+
+		# 1. Create the internal stream
+		internal_stream = Stream(self.child_nodes_data)
+		
+		# 2. Get the topological execution order of internal nodes
+		internal_order = internal_stream.get_execution_order()
+		
+		# 3. Identify the entry point of the SuperNode
+		# The first node in the internal stream must read from the external source
+		entry_node_id = internal_order[0]
+		entry_node = internal_stream.nodes[entry_node_id]
+		
+		# Override its source name to point to the CTE outside this SuperNode
+		if hasattr(entry_node, 'source'):
+			entry_node.nombre_cte_source = f"cte_{self.external_source}"
+		elif hasattr(entry_node, 'nombre_cte_source'):
+			 entry_node.nombre_cte_source = f"cte_{self.external_source}"
+
+		# 4. Generate the internal SQL CTEs
+		internal_ctes = []
+		for nid in internal_order:
+			node = internal_stream.nodes[nid]
+			sql_body = node.to_sql()
+			if sql_body:
+				comment = node.get_comment()
+				internal_ctes.append(f"{comment}\n{node.nombre_cte} AS (\n{sql_body}\n)")
+
+		# 5. Link the SuperNode result
+		# The external stream expects 'cte_{self.id}' to exist.
+		# We create a final 'alias' CTE that points to the last internal node.
+		last_internal_id = internal_order[-1]
+		last_internal_cte = internal_stream.nodes[last_internal_id].nombre_cte
+		
+		alias_cte = f"{self.nombre_cte} AS (SELECT * FROM {last_internal_cte})"
+		internal_ctes.append(alias_cte)
+
+		return ",\n\n".join(internal_ctes)	

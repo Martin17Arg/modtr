@@ -1,9 +1,13 @@
 import os
 
-TXT = 'raw_nodos.txt'
-
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+RUTAS_DIR = os.path.join(BASE_DIR, 'rutas')
 
-NODOS_CLEAN = os.path.join(BASE_DIR, 'intermediate', 'clean_nodos.json')
-NODOS_RAW = os.path.join(BASE_DIR, 'intermediate', 'nodos.json')
-RAW_TXT = os.path.join(BASE_DIR, 'sources', TXT)
+def get_stream_paths(folder_name):
+	stream_path = os.path.join(RUTAS_DIR, folder_name)
+	
+	return {
+		"base": stream_path,
+		"raw": os.path.join(stream_path, 'raw_data.txt'),
+		"clean": os.path.join(stream_path, 'clean_nodos.json')
+	}
