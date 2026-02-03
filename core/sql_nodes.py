@@ -6,7 +6,6 @@ from clemtosql.main import translate_formula
 nodos_completo = cargar_nodos()
 campos_ruta = lista_campos(nodos_completo)
 
-
 class SQLNode:
 	def __init__(self,ns):
 		self.id = ns.get("node_id")
@@ -312,7 +311,7 @@ class DeriveNode(SQLNode):
 
 	def to_sql(self):
 		
-		#Formula + Multiple
+		#Formula + Multiple (multiple es solo con formula)
 		if self.mode == "Multiple": # No testeado	
 			fields_text = list()
 			for f in self.fields:
@@ -336,3 +335,57 @@ class DeriveNode(SQLNode):
 		else :sql_query = None
 
 		return sql_query
+
+class FillerNode(SQLNode):
+	def __init__(self,ns):
+		super().__init__(ns)
+		self.mode = self.properties.get("replace_mode") # Always |  Conditional | Blank | Null | BlankAndNull
+		self.fields = self.str_to_list(self.properties.get("fields")) 
+		self.condition = translate_formula(self.properties.get("condition",""))
+		self.replace_with = translate_formula(self.properties.get("replace_with",""))
+		self.source = self.predecessors[0]
+
+	def to_sql(self):
+		if self.mode == "Always":
+			fields_str = [f'{self.replace_with} AS {f}' for f in self.fields]
+		elif self.mode == "Conditional":
+			fields_str = [f'IF({self.condition},{self.replace_with},{f}) AS {f}' for f in self.fields]
+		elif self.mode == "BlankAndNull":
+			fields_str = [f'IF({f} IS NULL OR {f} = "",{self.replace_with},{f}) AS {f}' for f in self.fields]
+		elif self.mode == "Blank":
+			fields_str = [f'IF({f} = "",{self.replace_with},{f}) AS {f}' for f in self.fields]
+		elif self.mode == "Null":
+			fields_str = [f'IFNULL({f},{self.replace_with}) AS {f}' for f in self.fields]
+		else:
+			return None
+
+		sql_query = f'SELECT o.*,{",".join(fields_str)} FROM cte_{self.source} o'
+		return sql_query
+
+class FilterNode(SQLNode):
+	def __init__(self,ns):
+		super().__init__(ns)
+		self.default_include = self.properties("default_include","True") # True -> Incluir campos no listados
+		self.new_name = self.properties("new_name",{})
+		self.include = self.properties("new_name",{})
+		self.source = self.predecessors[0]
+
+	def to_sql(self):
+		fields_excluded = set()
+		fields_included = set()
+		fields_renamed = list()
+		# self.fields: Columnas de salida
+		if self.default_include == True:
+			for f in self.include.keys():
+				if self.include[f] == False: fields_excluded.add(f)
+			
+			for f in self.new_name.keys(): fields_excluded.add(f)
+			if len(fields_excluded) == 0: sql_query = f'SELECT * FROM cte_{self.source}'
+			else: sql_query = f'SELECT * EXCEPT({",".join(fields_excluded)})'
+		else: # self.default_include == False
+			for f in self.include.keys():
+				if self.include[f] == True: fields_include.add(f)
+			for f in self.new_name.keys(): 
+				# Agregar con el nuevo alias y quitarlo del set de campos por defecto (fields_include)
+				fields_renamed.append(f'{f} AS {self.new_name[f]}')
+				fields_include.remove(f)
