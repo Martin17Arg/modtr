@@ -170,7 +170,7 @@ V> filter:
 PENDIENTE: manejar supernodos
 PENDIENTE: descripcion de cada nodo --> string de comentario para agregar en el SQL
 PENDIENTE: Logica de CTEs
-PENDIENTE: logica de @OFFSET y @INDEX (translator) 
+HECHO: logica de @OFFSET y @INDEX (translator) 
 
 estructura de carpetas:
 ruta1/
